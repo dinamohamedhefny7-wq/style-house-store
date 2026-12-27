@@ -180,14 +180,32 @@ footer button:hover{color:#f0c987}
 .p-media .p-img.pulse{animation:colorPulse .45s ease}
 .p-media .badge{top:16px;inset-inline-start:16px;font-size:14px;padding:5px 16px}
 /* لف 360 وزوم يدوي بالكامل من الزائر للشوزات والشنط بس، من غير أي حركة تلقائية */
-.p-media.spin-viewer{perspective:1200px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
-.p-media.spin-viewer:focus-visible{box-shadow:0 0 0 3px var(--accent),var(--shadow)}
+/* من غير إطار ولا كارت ولا خلفية لوحة: منطقة العرض على خلفية الصفحة نفسها،
+   وحواف صورة الشوز/الشنطة بتذوب فيها بتدرج إخفاء ناعم زي الملابس بالظبط */
+.p-media.spin-viewer{perspective:850px;perspective-origin:50% 38%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;background:var(--bg);border:none;border-radius:0;box-shadow:none}
+.p-media.spin-viewer:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:none}
 .p-media.spin-viewer.dragging{cursor:grabbing}
-.spin-shadow{position:absolute;bottom:7%;inset-inline:18%;height:34px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,38,24,.35),transparent 70%);z-index:1;pointer-events:none}
-.spin-rotator{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;will-change:transform}
+.spin-shadow{position:absolute;bottom:6%;inset-inline:14%;height:46px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,38,24,.42),rgba(60,38,24,.18) 45%,transparent 72%);filter:blur(6px);z-index:1;pointer-events:none;will-change:transform,opacity}
+.spin-shadow::after{content:'';position:absolute;inset:22% 18%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(45,28,16,.45),transparent 70%);filter:blur(4px)}
+.spin-rotator{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;will-change:transform;background:transparent;border:none;border-radius:0;box-shadow:none}
 .spin-rotator.smooth{transition:transform .4s ease}
-.spin-rotator img{pointer-events:none;-webkit-user-drag:none}
-.spin-shade{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none}
+.spin-rotator.tilt-smooth{transition:transform .18s ease-out}
+.spin-rotator img{pointer-events:none;-webkit-user-drag:none;border:none;border-radius:0;box-shadow:none;background:transparent;
+  -webkit-mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%);
+  mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%)}
+@supports ((-webkit-mask-composite:source-in) or (mask-composite:intersect)){
+  .spin-rotator img{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
+    mask-composite:intersect}}
+/* تظليل اللفة مقصوص بنفس تدرج الحواف عشان ما يرسمش مستطيل حوالين القطعة */
+.spin-shade{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;border:none;border-radius:0;box-shadow:none;
+  -webkit-mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%);
+  mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%)}
+.spin-light{position:absolute;inset:0;z-index:4;pointer-events:none;border:none;border-radius:0;box-shadow:none;mix-blend-mode:soft-light;
+  -webkit-mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%);
+  mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%)}
 .spin-hint{position:absolute;bottom:16px;inset-inline-start:16px;z-index:8;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);font-weight:900;font-size:13.5px;padding:6px 14px;border-radius:999px;transition:opacity .35s ease;pointer-events:none}
 .spin-hint.hidden{opacity:0}
 .zoom-controls{position:absolute;bottom:14px;inset-inline-end:14px;z-index:8;display:flex;gap:8px}
@@ -1239,6 +1257,7 @@ function productMediaHTML(p, badge){
           'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
       '</div>' +
       '<div class="spin-shade" id="spinShade"></div>' +
+      '<div class="spin-light" id="spinLight"></div>' +
       '<span class="spin-hint" id="spinHint">اسحب للف 360°</span>' +
       '<div class="zoom-controls" aria-label="أدوات التكبير والتصغير">' +
         '<button type="button" id="zoomIn" aria-label="تكبير الصورة" title="تكبير">+</button>' +
@@ -1497,6 +1516,7 @@ function jumpShowcaseColor(colorName){
    يضغط أفقياً وهو بيعدي من الجنب وينعكس وهو باين من ورا، مع تظليل
    وظل أرضي بيتحركوا مع اللفة. الزوم بزراير وقرص وعجلة ماوس. */
 let spinAngle = 0, spinZoom = 1, spinPanX = 0, spinPanY = 0;
+let spinTiltX = 0, spinTiltY = 0, spinTiltZ = 0; /* ميلان تفاعلي خفيف لإحساس التجسيم */
 function clampSpinPan(){
   if (spinZoom <= 1){ spinPanX = 0; spinPanY = 0; return; }
   const mx = (spinZoom - 1) * 150, my = (spinZoom - 1) * 180;
@@ -1508,17 +1528,34 @@ function renderSpinViewer(smooth){
   rot.classList.toggle('smooth', !!smooth && !reducedMotion());
   rot.style.transform = 'translate(' + parseFloat(spinPanX.toFixed(1)) + 'px,' +
     parseFloat(spinPanY.toFixed(1)) + 'px) scale(' + parseFloat(spinZoom.toFixed(3)) +
-    ') rotateY(' + parseFloat(spinAngle.toFixed(2)) + 'deg)';
+    ') rotateX(' + parseFloat(spinTiltX.toFixed(2)) + 'deg) rotateY(' +
+    parseFloat((spinAngle + spinTiltY).toFixed(2)) + 'deg) rotateZ(' +
+    parseFloat(spinTiltZ.toFixed(2)) + 'deg)';
   const rad = spinAngle * Math.PI / 180, sn = Math.sin(rad), cs = Math.cos(rad);
+  /* إضاءة ثابتة والقطعة بتلف قدامها: جنب ينوّر وجنب يضلّم حسب الزاوية */
   const shade = $('spinShade');
   if (shade){
-    shade.style.opacity = (Math.abs(sn) * .30).toFixed(3);
+    shade.style.opacity = (.12 + Math.abs(sn) * .38).toFixed(3);
     shade.style.background = 'linear-gradient(' + (sn >= 0 ? '90deg' : '270deg') +
-      ', rgba(40,25,15,.55), transparent 55%)';
+      ', rgba(40,25,15,.6), transparent 58%)';
   }
+  const light = $('spinLight');
+  if (light){
+    const lx = 50 - sn * 38; /* بقعة النور بتتحرك عكس اتجاه اللفة */
+    light.style.background = 'radial-gradient(ellipse 55% 70% at ' + lx.toFixed(1) +
+      '% 38%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%)';
+    light.style.opacity = (.35 + Math.abs(cs) * .45).toFixed(3);
+  }
+  /* ظل أرضي حي: بيتحرك مع اللفة، ويضيق وهي من الجنب، ويكبر ويخف مع الزوم */
   const shadow = $('spinShadow');
-  if (shadow) shadow.style.transform =
-    'translateX(' + (sn * 34).toFixed(1) + 'px) scaleX(' + (.62 + .38 * Math.abs(cs)).toFixed(3) + ')';
+  if (shadow){
+    const lift = Math.min(1, (spinZoom - 1) / 2);
+    shadow.style.transform = 'translateX(' + (sn * 42 + spinPanX * .35).toFixed(1) +
+      'px) translateY(' + (lift * 10).toFixed(1) + 'px) scaleX(' +
+      ((.55 + .45 * Math.abs(cs)) * (1 + lift * .25)).toFixed(3) + ') scaleY(' +
+      (1 - lift * .25).toFixed(3) + ')';
+    shadow.style.opacity = (.95 - lift * .35).toFixed(3);
+  }
 }
 function setSpinZoom(z, smooth){
   spinZoom = Math.max(1, Math.min(3, z));
@@ -1528,10 +1565,12 @@ function setSpinZoom(z, smooth){
 function resetSpinViewer(){
   spinAngle = Math.round(spinAngle / 360) * 360; /* أقرب رجوع للأصل */
   spinZoom = 1; spinPanX = 0; spinPanY = 0;
+  spinTiltX = 0; spinTiltY = 0; spinTiltZ = 0;
   renderSpinViewer(true);
 }
 function initSpinViewer(p){
   spinAngle = 0; spinZoom = 1; spinPanX = 0; spinPanY = 0;
+  spinTiltX = 0; spinTiltY = 0; spinTiltZ = 0;
   const viewer = $('spinViewer');
   if (!viewer) return;
   renderSpinViewer(false);
@@ -1557,6 +1596,10 @@ function initSpinViewer(p){
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
       spinAngle += dx * .55; /* سحب يمين/شمال يلف حوالين المحور الرأسي */
+      if (!reducedMotion()){ /* ميلان لحظي مع اتجاه وسرعة السحب يدي إحساس مجسّم */
+        spinTiltZ = Math.max(-4, Math.min(4, dx * .22));
+        spinTiltX = Math.max(-7, Math.min(7, spinTiltX + dy * .18));
+      }
       if (spinZoom > 1) spinPanY += dy;
       clampSpinPan();
       moved += Math.abs(dx);
@@ -1581,8 +1624,32 @@ function initSpinViewer(p){
       const pt = Array.from(pointers.values())[0];
       lastX = pt.x; lastY = pt.y;
     }
-    if (pointers.size === 0) viewer.classList.remove('dragging');
+    if (pointers.size === 0){
+      viewer.classList.remove('dragging');
+      spinTiltZ = 0; /* الميلان اللحظي يهدا بعد ما يسيب */
+      const rot = $('spinRotator');
+      if (rot && !reducedMotion()) rot.classList.add('tilt-smooth');
+      renderSpinViewer(false);
+      setTimeout(()=>{ const r = $('spinRotator'); if (r) r.classList.remove('tilt-smooth'); }, 200);
+    }
   };
+  /* ميلان خفيف مع حركة الماوس فوق القطعة من غير سحب (ديسكتوب بس) */
+  viewer.addEventListener('pointermove', e=>{
+    if (e.pointerType !== 'mouse' || pointers.size || reducedMotion()) return;
+    const r = viewer.getBoundingClientRect(); if (!r.width) return;
+    const nx = (e.clientX - r.left) / r.width - .5;
+    const ny = (e.clientY - r.top) / r.height - .5;
+    spinTiltY = nx * 10;   /* ±5 درجات */
+    spinTiltX = -ny * 8;   /* ±4 درجات */
+    const rot = $('spinRotator');
+    if (rot) rot.classList.add('tilt-smooth');
+    renderSpinViewer(false);
+  });
+  viewer.addEventListener('pointerleave', ()=>{
+    if (pointers.size) return;
+    spinTiltX = 0; spinTiltY = 0; spinTiltZ = 0;
+    renderSpinViewer(false);
+  });
   viewer.addEventListener('pointerup', endPointer);
   viewer.addEventListener('pointercancel', endPointer);
   viewer.addEventListener('wheel', e=>{
