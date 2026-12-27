@@ -58,8 +58,8 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 .hero-media{position:relative;min-height:480px}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* Product page — hanger-flip showcase (clothes): colour layers stacked on a rail,
-   front one flips sideways like turning hangers, the next advances from behind */
+/* Product page — hanger-flip showcase (clothes only): one dress in the scene,
+   it flips sideways and disappears, only then the next colour appears */
 /* من غير إطار ولا كارت بيج: المسرح على خلفية الصفحة نفسها بالظبط،
    فالفستان والشماعة والرابطة باينين كأنهم معلقين في الهوا قدامها */
 .p-media.flip-stage{perspective:1400px;perspective-origin:50% 42%;background:var(--bg);box-shadow:none;border-radius:0;touch-action:pan-y}
@@ -81,6 +81,12 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 .flip-stage .color-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:6;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
 .flip-stage .pause-btn{position:absolute;bottom:16px;inset-inline-end:16px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);font-size:15px;display:grid;place-items:center;color:var(--ink)}
 .flip-stage .badge{z-index:6}
+.flip-stage .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);font-size:30px;line-height:1;display:grid;place-items:center;color:var(--ink);box-shadow:0 6px 18px rgba(60,38,24,.18);cursor:pointer;transition:transform .15s ease,background .15s ease}
+.flip-stage .nav-btn:hover{background:#fff}
+.flip-stage .nav-btn:active{transform:translateY(-50%) scale(.93)}
+.flip-stage .nav-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.flip-stage .nav-next{right:12px}
+.flip-stage .nav-prev{left:12px}
 
 /* Category tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 6px}
@@ -159,6 +165,21 @@ footer button:hover{color:#f0c987}
 @keyframes colorPulse{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
 .p-media .p-img.pulse{animation:colorPulse .45s ease}
 .p-media .badge{top:16px;inset-inline-start:16px;font-size:14px;padding:5px 16px}
+/* لف 360 وزوم يدوي بالكامل من الزائر للشوزات والشنط بس، من غير أي حركة تلقائية */
+.p-media.spin-viewer{perspective:1200px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.p-media.spin-viewer:focus-visible{box-shadow:0 0 0 3px var(--accent),var(--shadow)}
+.p-media.spin-viewer.dragging{cursor:grabbing}
+.spin-shadow{position:absolute;bottom:7%;inset-inline:18%;height:34px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,38,24,.35),transparent 70%);z-index:1;pointer-events:none}
+.spin-rotator{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;will-change:transform}
+.spin-rotator.smooth{transition:transform .4s ease}
+.spin-rotator img{pointer-events:none;-webkit-user-drag:none}
+.spin-shade{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none}
+.spin-hint{position:absolute;bottom:16px;inset-inline-start:16px;z-index:8;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);font-weight:900;font-size:13.5px;padding:6px 14px;border-radius:999px;transition:opacity .35s ease;pointer-events:none}
+.spin-hint.hidden{opacity:0}
+.zoom-controls{position:absolute;bottom:14px;inset-inline-end:14px;z-index:8;display:flex;gap:8px}
+.zoom-controls button{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);font-size:21px;font-weight:900;display:grid;place-items:center;color:var(--ink);box-shadow:0 6px 18px rgba(60,38,24,.18);cursor:pointer;transition:transform .15s ease}
+.zoom-controls button:active{transform:scale(.93)}
+.zoom-controls button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .p-body .card-cat{font-size:14px}
 .p-body h1{font-size:clamp(27px,4.4vw,38px);font-weight:900;line-height:1.3;margin:4px 0 8px}
 .p-body .stars{font-size:15px}
@@ -1105,9 +1126,9 @@ buildSidebar();
 drawCart();
 
 /* ===== Product-page hanger-flip showcase (clothes only) =====
-   تقليب شماعات على رابطة: طبقات ألوان متراكبة ورا بعض، اللي قدام معروض
-   ~5 ثواني، وبعدين يتقلب بالجنب بالورب حوالين حافته فيبان أخوه اللي وراه
-   ويتقدم قدامك. اتجاه التقليب بيتناوب يمين وشمال. */
+   فستان واحد بس في المشهد: معروض 5 ثواني، يتقلب بالجنب بالورب لحد ما
+   يختفي خالص، وبعدها بس أخوه اللون اللي بعده يظهر في النص. زراير
+   يمين/شمال للتحكم اليدوي، والمؤقت بيتصفر بعد أي تدخل يدوي. */
 /* صورة الفستان مفرّغة الخلفية (شفافة) ومضمّنة في الملف: الفستان والشماعة بس
    من غير أي خلفية، فمفيش مستطيل يبان حوالينه في أي لحظة من التقليب.
    (الـmultiply القديم ماكانش بيندمج مع خلفية الصفحة لأن الطبقة ليها
@@ -1184,23 +1205,36 @@ function applyProductColor(color){
   if (tag) tag.textContent = 'اللون: ' + color;
   img.classList.remove('pulse'); void img.offsetWidth; img.classList.add('pulse');
 }
-const HOLD_MS = 5000, FLIP_MS = 1150; /* عرض ~5 ثواني + تقليبة بالجنب */
+const HOLD_MS = 5000, FLIP_MS = 1150, ENTER_MS = 650; /* عرض 5 ثواني، تقليبة اختفاء، ثم ظهور اللي بعده */
 let stageGen = 0, stagePaused = false, stageHover = false, stageVisible = true;
 let stageAnims = [], stageObserver = null, stageProduct = null, stageIdx = 0;
+let stageNavQueue = null, stageWake = null, stageTransitioning = false;
+let stagePendingIdx = 0, stageHoverSuppress = false;
 const reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function productMediaHTML(p, badge){
   if (p.cat !== 'clothes'){
-    /* الشوزات والشنط: صورة ثابتة أنيقة من غير شماعة ولا تقليب */
-    return '<div class="p-media">' + badge +
+    /* الشوزات والشنط: الزائر نفسه يلف 360 بالسحب ويعمل زوم بمزاجه، من غير حركة تلقائية */
+    return '<div class="p-media spin-viewer" id="spinViewer" tabindex="0" role="application" ' +
+        'aria-label="عرض ' + p.name + ': اسحب يمين وشمال للف 360 درجة، وكبّر وصغّر بالزراير أو القرص">' + badge +
       '<span class="color-tag" id="pColorTag" aria-live="polite">اللون: ' + selColor + '</span>' +
-      '<img class="p-img" id="pMediaImg" src="' + p.img + '" alt="' + p.name + ' باللون ' + selColor + '" ' +
-        'style="filter:' + colorFilterFor(p, selColor) + '" ' +
-        'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"></div>';
+      '<div class="spin-shadow" id="spinShadow"></div>' +
+      '<div class="spin-rotator" id="spinRotator">' +
+        '<img class="p-img" id="pMediaImg" draggable="false" src="' + p.img + '" alt="' + p.name + ' باللون ' + selColor + '" ' +
+          'style="filter:' + colorFilterFor(p, selColor) + '" ' +
+          'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
+      '</div>' +
+      '<div class="spin-shade" id="spinShade"></div>' +
+      '<span class="spin-hint" id="spinHint">اسحب للف 360°</span>' +
+      '<div class="zoom-controls" aria-label="أدوات التكبير والتصغير">' +
+        '<button type="button" id="zoomIn" aria-label="تكبير الصورة" title="تكبير">+</button>' +
+        '<button type="button" id="zoomOut" aria-label="تصغير الصورة" title="تصغير">−</button>' +
+        '<button type="button" id="zoomReset" aria-label="إعادة ضبط اللف والتكبير" title="إعادة ضبط">⟲</button>' +
+      '</div></div>';
   }
   const isDress = p.id === 1;
   const src = isDress ? DRESS_STAGE_IMG : p.img;
-  /* طبقة لكل لون، متراكبين ورا بعض على الرابطة */
+  /* طبقة لكل لون، واحدة بس ظاهرة في أي لحظة */
   const layers = p.colors.map((c, i) =>
     '<div class="flip-layer' + (isDress ? ' is-dress' : '') + '" data-idx="' + i + '">' +
       '<img src="' + src + '" alt="' + p.name + ' باللون ' + c + ' متعلق على شماعة" ' +
@@ -1212,45 +1246,29 @@ function productMediaHTML(p, badge){
     '<div class="rail"></div><div class="floor"></div>' + badge +
     '<span class="color-tag" id="stageColorTag" aria-live="polite">اللون: ' + selColor + '</span>' +
     '<div class="flip-stack" id="flipStack">' + layers + '</div>' +
+    '<button class="nav-btn nav-next" id="stageNext" aria-label="اللون اللي بعده" title="اللي بعده">›</button>' +
+    '<button class="nav-btn nav-prev" id="stagePrev" aria-label="اللون اللي قبله" title="اللي قبله">‹</button>' +
     '<button class="pause-btn" id="stagePause" aria-label="إيقاف حركة العرض" title="إيقاف / تشغيل">⏸</button>' +
   '</div>';
 }
 function stageLayers(){
   return Array.from(document.querySelectorAll('#flipStack .flip-layer'));
 }
-/* أوضاع الطبقات: قدام / وراه على طول / ورا خالص.
-   flipSide = ناحية تقليب اللي قدام (-1 شمال، +1 يمين)،
-   فالأخ اللي وراه بيبص من الناحية العكسية عشان يتقدم منها. */
+/* فستان واحد بس في المشهد في أي لحظة: اللي معروض ظاهر،
+   وكل الباقي مختفي تماماً لحد ما ييجي دوره بعد اختفاء اللي قبله */
 function poseFront(){
   return {transform:'translateX(-50%) translateY(0) scale(1) rotateY(0deg) rotate(0deg)', opacity:1};
 }
-function poseBehind(flipSide){
-  const inSide = -flipSide; /* الأخ جاي من الناحية دي */
-  return {
-    transform:'translateX(calc(-50% + ' + (inSide * 36) + 'px)) translateY(12px) scale(.9) ' +
-      'rotateY(' + (-inSide * 15) + 'deg) rotate(' + (inSide * 1.8) + 'deg)',
-    opacity:.78
-  };
-}
-function poseBack(flipSide){
-  return {
-    transform:'translateX(calc(-50% + ' + (flipSide * 30) + 'px)) translateY(20px) scale(.82) ' +
-      'rotateY(' + (flipSide * 11) + 'deg) rotate(' + (-flipSide * 1.4) + 'deg)',
-    opacity:.5
-  };
-}
-function layoutStack(frontIdx, flipSide){
-  const layers = stageLayers(), n = layers.length;
-  layers.forEach((el, i) => {
-    const d = ((i - frontIdx) % n + n) % n; /* 0 قدام، 1 وراه، 2 ورا خالص */
-    const pose = d === 0 ? poseFront() : d === 1 ? poseBehind(flipSide) : poseBack(flipSide);
+function layoutStack(frontIdx){
+  stageLayers().forEach((el, i) => {
+    const front = i === frontIdx;
     el.style.transformOrigin = '50% 12%';
-    el.style.transform = pose.transform;
-    el.style.opacity = d > 2 ? 0 : pose.opacity;
-    el.style.zIndex = n - d;
-    el.classList.toggle('is-behind', d === 1);
-    el.classList.toggle('is-back', d >= 2);
-    el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    el.style.transform = poseFront().transform;
+    el.style.opacity = front ? 1 : 0;
+    el.style.visibility = front ? 'visible' : 'hidden';
+    el.style.zIndex = front ? 2 : 1;
+    el.classList.remove('is-behind', 'is-back');
+    el.setAttribute('aria-hidden', front ? 'false' : 'true');
   });
 }
 function setStageColor(idx, syncSelection){
@@ -1261,38 +1279,104 @@ function setStageColor(idx, syncSelection){
   if (tag) tag.textContent = 'اللون: ' + name;
   if (syncSelection && selColor !== name){ selColor = name; drawOptions(); }
 }
-function stageAnim(el, frames, dur, easing, delay){
+function stageAnim(el, frames, dur, easing, delay, force){
   const a = el.animate(frames, {duration:dur, delay:delay || 0, easing:easing, fill:'forwards'});
   stageAnims.push(a);
-  if (stagePaused || stageHover) a.pause();
-  return a.finished.catch(()=>{}).finally(()=>{ stageAnims = stageAnims.filter(x=>x!==a); });
+  if (!force && (stagePaused || stageHover)) a.pause();
+  const done = a.finished.catch(()=>{}).finally(()=>{ stageAnims = stageAnims.filter(x=>x!==a); });
+  done.anim = a;
+  return done;
 }
 function holdWait(ms, gen){
   return new Promise(resolve=>{
-    let left = ms, last = performance.now();
+    let left = ms, last = performance.now(), done = false;
+    const finish = v => {
+      if (done) return; done = true;
+      if (stageWake === wake) stageWake = null;
+      resolve(v);
+    };
+    const wake = () => finish('wake'); /* تدخل يدوي يصحّي الانتظار فوراً */
+    stageWake = wake;
     (function tick(now){
-      if (gen !== stageGen) return resolve(false);
+      if (done) return;
+      if (gen !== stageGen) return finish('stale');
       const dt = now - last; last = now;
       if (!stagePaused && !stageHover && stageVisible && !document.hidden) left -= dt;
-      if (left <= 0) return resolve(true);
+      if (left <= 0) return finish('timeout');
       requestAnimationFrame(tick);
     })(performance.now());
   });
 }
+/* انتقال كامل: اللي قدام يتقلب بالجنب بالورب لحد ما يختفي خالص،
+   وبعدها بس أخوه يظهر ويدخل للنص. مفيش لحظة فيها فستانين باينين. */
+async function transitionStage(fromIdx, toIdx, side, gen, force){
+  const layers = stageLayers();
+  const front = layers[fromIdx], next = layers[toIdx];
+  if (!front || !next || fromIdx === toIdx){ layoutStack(toIdx); setStageColor(toIdx, true); return toIdx; }
+  stageTransitioning = true; stagePendingIdx = toIdx;
+  layoutStack(fromIdx);
+  const floor = document.querySelector('#flipStage .floor');
+  if (floor) stageAnim(floor, [
+    {transform:'scaleX(1)', opacity:1},
+    {transform:'scaleX(.7) translateX(' + (side * 16) + 'px)', opacity:.65, offset:.4},
+    {transform:'scaleX(1)', opacity:1}
+  ], FLIP_MS + ENTER_MS, 'ease-in-out', 0, force);
+  front.style.transformOrigin = side > 0 ? '100% 50%' : '0% 50%';
+  front.style.zIndex = 3;
+  const flipOut = stageAnim(front, [
+    {...poseFront()},
+    {transform:'translateX(' + (side > 0 ? -36 : -64) + '%) translateY(3px) scale(.96) ' +
+      'rotateY(' + (side * 62) + 'deg) rotate(' + (side * 2.2) + 'deg)', opacity:.9, offset:.45},
+    {transform:'translateX(' + (side > 0 ? -14 : -86) + '%) translateY(6px) scale(.93) ' +
+      'rotateY(' + (side * 108) + 'deg) rotate(' + (side * 3.6) + 'deg)', opacity:0}
+  ], FLIP_MS, 'cubic-bezier(.45,.05,.35,1)', 0, force);
+  await flipOut;
+  if (gen !== stageGen){ stageTransitioning = false; return fromIdx; }
+  front.style.opacity = 0;
+  front.style.visibility = 'hidden';
+  if (flipOut.anim) flipOut.anim.cancel();
+  /* دلوقتي بس الأخ يظهر، جاي من الناحية العكسية داخل للنص */
+  next.style.visibility = 'visible';
+  next.style.opacity = 0;
+  next.style.zIndex = 3;
+  next.style.transformOrigin = side > 0 ? '0% 50%' : '100% 50%';
+  setStageColor(toIdx, true);
+  const enter = stageAnim(next, [
+    {transform:'translateX(calc(-50% + ' + (-side * 72) + 'px)) translateY(6px) scale(.93) ' +
+      'rotateY(' + (-side * 72) + 'deg) rotate(' + (-side * 3) + 'deg)', opacity:0},
+    {transform:'translateX(calc(-50% + ' + (-side * 18) + 'px)) translateY(2px) scale(.985) ' +
+      'rotateY(' + (-side * 22) + 'deg) rotate(' + (-side) + 'deg)', opacity:1, offset:.55},
+    {...poseFront()}
+  ], ENTER_MS, 'cubic-bezier(.25,.75,.3,1)', 0, force);
+  await enter;
+  if (gen !== stageGen){ stageTransitioning = false; return toIdx; }
+  if (enter.anim) enter.anim.cancel();
+  layoutStack(toIdx);
+  stageTransitioning = false; stagePendingIdx = toIdx;
+  return toIdx;
+}
 async function runShowcase(startIdx){
   const gen = ++stageGen;
   if (!$('flipStack') || !stageProduct) return;
-  const floor = document.querySelector('#flipStage .floor');
   stageAnims.forEach(a=>a.cancel()); stageAnims = [];
+  stageNavQueue = null; stageTransitioning = false;
   const n = stageProduct.colors.length;
   let idx = ((startIdx || 0) % n + n) % n;
-  let flipSide = -1; /* أول تقليبة ناحية الشمال، والأخ يتقدم من اليمين */
+  let flipSide = -1; /* أول تقليبة ناحية الشمال، وبعدين الاتجاه بيتناوب */
+  stagePendingIdx = idx;
+  layoutStack(idx);
+  setStageColor(idx, true);
   while (gen === stageGen){
-    layoutStack(idx, flipSide);
-    setStageColor(idx, true);
-    const layers = stageLayers();
-    const front = layers[idx];
-    /* عرض اللي قدام ~5 ثواني مع ميلان خفيف يمين وشمال كأنها بتتفرج عليه */
+    if (stageNavQueue){
+      const req = stageNavQueue; stageNavQueue = null;
+      idx = await transitionStage(idx, req.idx, req.side, gen, req.force);
+      if (gen !== stageGen) return;
+      flipSide = -req.side;
+      continue; /* المؤقت بيبدأ من الصفر بعد أي تدخل يدوي */
+    }
+    const front = stageLayers()[idx];
+    if (!front) return;
+    /* عرض الفستان الوحيد ~5 ثواني مع ميلان خفيف يمين وشمال */
     const sway = front.animate([
       {transform:'translateX(-50%) translateY(0) scale(1) rotateY(-4deg) rotate(-.7deg)'},
       {transform:'translateX(-50%) translateY(0) scale(1) rotateY(4deg) rotate(.7deg)'}
@@ -1301,54 +1385,13 @@ async function runShowcase(startIdx){
     if (stagePaused || stageHover) sway.pause();
     const held = await holdWait(HOLD_MS, gen);
     sway.cancel(); stageAnims = stageAnims.filter(x=>x!==sway);
-    if (!held || gen !== stageGen) return;
-    if (n < 2) continue; /* لون واحد: عرض وتمايل بس */
-    const next = (idx + 1) % n;
-    const brother = layers[next];
-    const third = n > 2 ? layers[(idx + 2) % n] : null;
+    if (gen !== stageGen || held === 'stale') return;
+    if (held === 'wake') continue; /* زر يدوي: نفّذ الطلب فوراً */
+    if (n < 2) continue;
     const side = flipSide;
-    /* اللي قدام يتقلب بالجنب بالورب حوالين حافته الرأسية زي صفحة/شماعة بتتزاح */
-    front.style.transformOrigin = side > 0 ? '100% 50%' : '0% 50%';
-    front.style.zIndex = n + 1;
-    const flipOut = stageAnim(front, [
-      {...poseFront()},
-      {transform:'translateX(' + (side > 0 ? -36 : -64) + '%) translateY(3px) scale(.96) ' +
-        'rotateY(' + (side * 62) + 'deg) rotate(' + (side * 2.2) + 'deg)', opacity:.9, offset:.45},
-      {transform:'translateX(' + (side > 0 ? -14 : -86) + '%) translateY(6px) scale(.93) ' +
-        'rotateY(' + (side * 108) + 'deg) rotate(' + (side * 3.6) + 'deg)', opacity:0}
-    ], FLIP_MS, 'cubic-bezier(.45,.05,.35,1)');
-    /* الأخ اللي وراه يتقدم لقدام في النص ويكبر لحد ما يبقى هو المعروض */
-    brother.style.zIndex = n;
-    const advance = stageAnim(brother, [
-      {...poseBehind(side)},
-      {transform:'translateX(calc(-50% + ' + (-side * 12) + 'px)) translateY(4px) scale(.97) ' +
-        'rotateY(' + (side * 5) + 'deg) rotate(' + (-side * .6) + 'deg)', opacity:.96, offset:.6},
-      {transform:'translateX(-50%) translateY(0) scale(1.015) rotateY(' + (-side * 2) + 'deg) rotate(0deg)', opacity:1, offset:.85},
-      {...poseFront()}
-    ], FLIP_MS, 'cubic-bezier(.3,.7,.3,1)', 110);
-    /* اللي ورا خالص يقرب خطوة ويبقى هو الأخ اللي جاي */
-    const thirdMove = third ? stageAnim(third, [
-      {...poseBack(side)},
-      {...poseBehind(-side)}
-    ], FLIP_MS, 'ease-in-out', 160) : Promise.resolve();
-    if (floor) stageAnim(floor, [
-      {transform:'scaleX(1)', opacity:1},
-      {transform:'scaleX(.72) translateX(' + (side * 14) + 'px)', opacity:.7, offset:.45},
-      {transform:'scaleX(1)', opacity:1}
-    ], FLIP_MS, 'ease-in-out');
-    /* لما الأخ يتقدم ويبقى هو اللي قدام، اللون المعروض يبقى لونه */
-    await stageAnim(floor || brother, [{opacity:1},{opacity:1}], Math.round(FLIP_MS * .45), 'linear');
+    idx = await transitionStage(idx, (idx + 1) % n, side, gen, false);
     if (gen !== stageGen) return;
-    idx = next;
-    setStageColor(idx, true);
-    await Promise.all([flipOut, advance, thirdMove]);
-    if (gen !== stageGen) return;
-    stageAnims.forEach(a=>a.cancel()); stageAnims = [];
-    flipSide = -side; /* التقليبة الجاية ناحية العكس */
-    layoutStack(idx, flipSide);
-    /* اللي اتقلب يرجع يبان بهدوء في آخر الطابور ورا */
-    const oldFront = layers[(idx - 1 + n) % n];
-    if (n > 2) stageAnim(oldFront, [{opacity:0}, {opacity:poseBack(flipSide).opacity}], 550, 'ease-out');
+    flipSide = -side;
   }
 }
 function updatePauseBtn(){
@@ -1358,20 +1401,33 @@ function updatePauseBtn(){
 }
 function initProductShowcase(p){
   stopProductShowcase();
+  if (p.cat === 'shoes' || p.cat === 'bags'){ initSpinViewer(p); return; }
   if (p.cat !== 'clothes') return;
   stageProduct = p;
   stagePaused = false; stageHover = false; stageVisible = true;
   const stage = $('flipStage');
   if (!stage || !$('flipStack')) return;
   const startIdx = Math.max(0, p.colors.indexOf(selColor));
-  layoutStack(startIdx, -1);
+  layoutStack(startIdx);
+  stagePendingIdx = startIdx;
   setStageColor(startIdx, false);
-  stage.addEventListener('pointerenter', ()=>{ stageHover = true; stageAnims.forEach(a=>a.pause()); });
-  stage.addEventListener('pointerleave', ()=>{ stageHover = false; if (!stagePaused) stageAnims.forEach(a=>a.play()); });
-  stage.addEventListener('pointerdown', ()=>{ stageHover = true; stageAnims.forEach(a=>a.pause()); });
+  stage.addEventListener('pointerenter', ()=>{
+    if (stageHoverSuppress) return; /* بعد تدخل يدوي الحركة تكمل لوحدها */
+    stageHover = true; stageAnims.forEach(a=>a.pause());
+  });
+  stage.addEventListener('pointerleave', ()=>{
+    stageHover = false; stageHoverSuppress = false;
+    if (!stagePaused) stageAnims.forEach(a=>a.play());
+  });
+  stage.addEventListener('pointerdown', e=>{
+    if (e.target.closest('.nav-btn, .pause-btn')) return;
+    stageHover = true; stageAnims.forEach(a=>a.pause());
+  });
   const release = ()=>{ stageHover = false; if (!stagePaused) stageAnims.forEach(a=>a.play()); };
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
+  $('stageNext').onclick = ()=>requestStageNav(1);  /* يمين: اللون اللي بعده */
+  $('stagePrev').onclick = ()=>requestStageNav(-1); /* شمال: اللون اللي قبله */
   $('stagePause').onclick = ()=>{
     stagePaused = !stagePaused;
     updatePauseBtn();
@@ -1387,23 +1443,158 @@ function initProductShowcase(p){
   }
   runShowcase(startIdx);
 }
+function requestStageNav(delta){
+  if (!stageProduct || !$('flipStage')) return;
+  const n = stageProduct.colors.length;
+  if (n < 2) return;
+  if (reducedMotion()){
+    const idx = ((stageIdx + delta) % n + n) % n;
+    layoutStack(idx); setStageColor(idx, true);
+    return;
+  }
+  const base = stageNavQueue ? stageNavQueue.idx
+    : (stageTransitioning ? stagePendingIdx : stageIdx);
+  stageNavQueue = {
+    idx: ((base + delta) % n + n) % n,
+    side: delta > 0 ? -1 : 1, /* اللي بعده: الحالي يروح شمال والجديد ييجي من اليمين */
+    force: true
+  };
+  stageHover = false; stageHoverSuppress = true;
+  if (stageWake) stageWake();
+}
 function jumpShowcaseColor(colorName){
   if (!stageProduct || !$('flipStage')) return;
   const idx = stageProduct.colors.indexOf(colorName);
   if (idx < 0) return;
-  if (reducedMotion()){ layoutStack(idx, -1); setStageColor(idx, false); return; }
-  /* يقفز للون المختار ويقف عنده لحد ما المستخدم يشغّل تاني */
+  if (reducedMotion()){ layoutStack(idx); setStageColor(idx, false); return; }
+  /* يقفز للون المختار بنفس حركة الاختفاء ثم الظهور، ويقف عنده */
   stagePaused = true;
   updatePauseBtn();
-  runShowcase(idx);
+  if (idx === stagePendingIdx && (stageTransitioning || stageNavQueue)) return;
+  if (idx === stageIdx && !stageTransitioning && !stageNavQueue) return;
+  stageNavQueue = {idx: idx, side: -1, force: true};
+  stageHover = false; stageHoverSuppress = true;
+  if (stageWake) stageWake();
+}
+
+/* ===== لف 360 وزوم يدوي بالكامل من الزائر (الشوزات والشنط) =====
+   مفيش أي حركة تلقائية: الزائر يسحب بمزاجه فيلف، ويكبّر ويصغّر بمزاجه.
+   محاكاة دوران بصورة واحدة: rotateY حوالين المحور الرأسي، فالمنتج
+   يضغط أفقياً وهو بيعدي من الجنب وينعكس وهو باين من ورا، مع تظليل
+   وظل أرضي بيتحركوا مع اللفة. الزوم بزراير وقرص وعجلة ماوس. */
+let spinAngle = 0, spinZoom = 1, spinPanX = 0, spinPanY = 0;
+function clampSpinPan(){
+  if (spinZoom <= 1){ spinPanX = 0; spinPanY = 0; return; }
+  const mx = (spinZoom - 1) * 150, my = (spinZoom - 1) * 180;
+  spinPanX = Math.max(-mx, Math.min(mx, spinPanX));
+  spinPanY = Math.max(-my, Math.min(my, spinPanY));
+}
+function renderSpinViewer(smooth){
+  const rot = $('spinRotator'); if (!rot) return;
+  rot.classList.toggle('smooth', !!smooth && !reducedMotion());
+  rot.style.transform = 'translate(' + parseFloat(spinPanX.toFixed(1)) + 'px,' +
+    parseFloat(spinPanY.toFixed(1)) + 'px) scale(' + parseFloat(spinZoom.toFixed(3)) +
+    ') rotateY(' + parseFloat(spinAngle.toFixed(2)) + 'deg)';
+  const rad = spinAngle * Math.PI / 180, sn = Math.sin(rad), cs = Math.cos(rad);
+  const shade = $('spinShade');
+  if (shade){
+    shade.style.opacity = (Math.abs(sn) * .30).toFixed(3);
+    shade.style.background = 'linear-gradient(' + (sn >= 0 ? '90deg' : '270deg') +
+      ', rgba(40,25,15,.55), transparent 55%)';
+  }
+  const shadow = $('spinShadow');
+  if (shadow) shadow.style.transform =
+    'translateX(' + (sn * 34).toFixed(1) + 'px) scaleX(' + (.62 + .38 * Math.abs(cs)).toFixed(3) + ')';
+}
+function setSpinZoom(z, smooth){
+  spinZoom = Math.max(1, Math.min(3, z));
+  clampSpinPan();
+  renderSpinViewer(smooth);
+}
+function resetSpinViewer(){
+  spinAngle = Math.round(spinAngle / 360) * 360; /* أقرب رجوع للأصل */
+  spinZoom = 1; spinPanX = 0; spinPanY = 0;
+  renderSpinViewer(true);
+}
+function initSpinViewer(p){
+  spinAngle = 0; spinZoom = 1; spinPanX = 0; spinPanY = 0;
+  const viewer = $('spinViewer');
+  if (!viewer) return;
+  renderSpinViewer(false);
+  const pointers = new Map();
+  let lastX = 0, lastY = 0, pinchDist = 0, pinchMid = null, moved = 0;
+  const hintUsed = ()=>{ const h = $('spinHint'); if (h) h.classList.add('hidden'); };
+  viewer.addEventListener('pointerdown', e=>{
+    if (e.target.closest('.zoom-controls')) return;
+    try{ viewer.setPointerCapture(e.pointerId); }catch(_){}
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    lastX = e.clientX; lastY = e.clientY; moved = 0;
+    if (pointers.size === 2){
+      const pts = Array.from(pointers.values());
+      pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      pinchMid = {x:(pts[0].x + pts[1].x) / 2, y:(pts[0].y + pts[1].y) / 2};
+    }
+    viewer.classList.add('dragging');
+  });
+  viewer.addEventListener('pointermove', e=>{
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pointers.size === 1){
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      spinAngle += dx * .55; /* سحب يمين/شمال يلف حوالين المحور الرأسي */
+      if (spinZoom > 1) spinPanY += dy;
+      clampSpinPan();
+      moved += Math.abs(dx);
+      if (moved > 8) hintUsed();
+      renderSpinViewer(false);
+    } else if (pointers.size === 2){
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const mid = {x:(pts[0].x + pts[1].x) / 2, y:(pts[0].y + pts[1].y) / 2};
+      if (pinchDist > 0) spinZoom = Math.max(1, Math.min(3, spinZoom * dist / pinchDist));
+      if (pinchMid){ spinPanX += mid.x - pinchMid.x; spinPanY += mid.y - pinchMid.y; }
+      pinchDist = dist; pinchMid = mid;
+      clampSpinPan();
+      hintUsed();
+      renderSpinViewer(false);
+    }
+  });
+  const endPointer = e=>{
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2){ pinchDist = 0; pinchMid = null; }
+    if (pointers.size === 1){
+      const pt = Array.from(pointers.values())[0];
+      lastX = pt.x; lastY = pt.y;
+    }
+    if (pointers.size === 0) viewer.classList.remove('dragging');
+  };
+  viewer.addEventListener('pointerup', endPointer);
+  viewer.addEventListener('pointercancel', endPointer);
+  viewer.addEventListener('wheel', e=>{
+    e.preventDefault();
+    setSpinZoom(spinZoom * Math.exp(-e.deltaY * .0015), false);
+  }, {passive:false});
+  viewer.addEventListener('keydown', e=>{
+    if (e.key === 'ArrowRight'){ spinAngle += 15; renderSpinViewer(true); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft'){ spinAngle -= 15; renderSpinViewer(true); e.preventDefault(); }
+    else if (e.key === '+' || e.key === '='){ setSpinZoom(spinZoom * 1.3, true); e.preventDefault(); }
+    else if (e.key === '-'){ setSpinZoom(spinZoom / 1.3, true); e.preventDefault(); }
+    else if (e.key === '0'){ resetSpinViewer(); e.preventDefault(); }
+  });
+  $('zoomIn').onclick = ()=>setSpinZoom(spinZoom * 1.3, true);
+  $('zoomOut').onclick = ()=>setSpinZoom(spinZoom / 1.3, true);
+  $('zoomReset').onclick = resetSpinViewer;
 }
 function stopProductShowcase(){
   stageGen++;
+  if (stageWake) stageWake();
+  stageWake = null; stageNavQueue = null;
+  stageTransitioning = false; stageHoverSuppress = false;
   stageAnims.forEach(a=>a.cancel()); stageAnims = [];
   if (stageObserver){ stageObserver.disconnect(); stageObserver = null; }
   stageProduct = null; stageHover = false; stagePaused = false;
 }
-
 
 route();
 </script>
