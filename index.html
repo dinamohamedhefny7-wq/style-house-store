@@ -43,18 +43,36 @@ nav.main-nav button{white-space:nowrap;font-weight:800;font-size:15px;padding:7p
 nav.main-nav button:hover{color:var(--ink)}
 nav.main-nav button.active{background:var(--ink);color:#fff}
 
-/* Hero */
-.hero{position:relative;border-radius:28px;overflow:hidden;margin:22px auto 8px;min-height:440px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,14,10,.78) 0%,rgba(24,14,10,.28) 52%,transparent 78%)}
-.hero-content{position:relative;z-index:2;color:#fff;padding:34px 30px;max-width:640px}
-.hero .kicker{display:inline-block;background:var(--accent);font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px;margin-bottom:12px}
-.hero h1{font-size:clamp(32px,6vw,54px);font-weight:900;line-height:1.2}
-.hero p{font-size:clamp(15px,2.4vw,19px);opacity:.94;margin:10px 0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;padding:13px 30px;border-radius:999px;transition:.2s;box-shadow:0 10px 24px rgba(181,83,60,.4)}
-.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
-.btn.ghost{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.65);box-shadow:none;margin-inline-start:8px}
-.btn.ghost:hover{background:rgba(255,255,255,.3)}
+/* Hero — hanger showcase */
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:22px auto 8px;box-shadow:var(--shadow);background:linear-gradient(135deg,#fdf3ec,#f7e8dc);display:grid;grid-template-columns:1.02fr .98fr;min-height:540px}
+.hero-content{position:relative;z-index:3;padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero .kicker{display:inline-block;align-self:flex-start;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.25}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(15px,2.2vw,18px);color:#5d4f47;margin:12px 0 18px;max-width:480px}
+.hero-product{background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:20px;max-width:460px}
+.hero-product .hp-name{font-weight:900;font-size:19px}
+.hero-product .hp-color{font-weight:800;color:var(--accent)}
+.hero-product .hp-price{font-weight:900;font-size:22px;color:var(--accent);margin-top:2px}
+.hero-product .hp-price s{color:var(--muted);font-size:16px;font-weight:700;margin-inline-start:8px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn.light{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.light:hover{border-color:var(--accent);background:#fff}
+.stage{position:relative;overflow:hidden;min-height:540px;background:radial-gradient(ellipse 90% 70% at 50% 42%,var(--tint,#fde8e4) 0%,#fdf6ef 68%,#f9ecdf 100%);transition:background .8s ease;touch-action:pan-y}
+.stage .rail{position:absolute;top:13.2%;inset-inline:4%;height:7px;border-radius:99px;background:linear-gradient(180deg,#c8a583,#9a7350);box-shadow:0 3px 8px rgba(90,60,35,.35);z-index:1}
+.stage .rail::before,.stage .rail::after{content:'';position:absolute;top:-16px;width:7px;height:20px;border-radius:99px;background:#9a7350}
+.stage .rail::before{inset-inline-start:6%}
+.stage .rail::after{inset-inline-end:6%}
+.stage .floor{position:absolute;bottom:5.5%;inset-inline:16%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,35,.28),transparent 70%);z-index:0}
+.dress-move{position:absolute;top:3.5%;left:50%;height:94%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 12%;z-index:2;cursor:pointer;will-change:transform}
+.dress-move img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dress-move img.hanger-top{clip-path:polygon(47% 10%,54% 10%,55% 16.5%,72% 23.5%,74.5% 26.5%,67% 26.5%,58% 20.5%,42% 20.5%,33% 26.5%,25.5% 26.5%,28% 23.5%,45% 16.5%)}
+.stage-ui{position:absolute;bottom:16px;inset-inline:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:14px}
+.color-dots{display:flex;gap:9px;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+.color-dots button{width:22px;height:22px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--line);transition:.2s;padding:0}
+.color-dots button.active{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.18)}
+.pause-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);border:1.5px solid var(--line);font-size:15px;display:grid;place-items:center;color:var(--ink)}
+.stage .color-tag{position:absolute;top:18px;inset-inline-start:18px;z-index:4;background:rgba(255,255,255,.9);border:1.5px solid var(--line);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
 
 /* Category tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 6px}
@@ -238,8 +256,10 @@ footer button:hover{color:#f0c987}
   .hsearch{display:none}
   .hsearch.mobile{display:flex;flex-basis:100%;order:3}
   .hrow{flex-wrap:wrap}
-  .hero{min-height:380px}
-  .hero-content{padding:26px 20px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .stage{order:-1;min-height:440px}
+  .hero-content{padding:24px 20px 30px}
+  .hero-product{max-width:none}
   .tiles{grid-template-columns:1fr 1fr 1fr;gap:9px}
   .tile span{font-size:16px;bottom:10px;inset-inline-start:11px}
   .tile small{display:none}
@@ -282,14 +302,32 @@ footer button:hover{color:#f0c987}
 </header>
 
 <main class="wrap" id="homeView">
-  <section class="hero">
-    <img class="bg" src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80" alt="تشكيلة أزياء جديدة">
+  <section class="hero" aria-label="عرض الفستان بألوانه">
     <div class="hero-content">
       <span class="kicker">تشكيلة الموسم الجديد وصلت ✨</span>
-      <h1>لبسك اللي يشبهك،<br>من أول نظرة</h1>
-      <p>ملابس وشوزات وشنط للحريمي والرجالي والأطفال — قطع مختارة بعناية وأسعار واضحة من غير مفاجآت.</p>
-      <button class="btn" data-goto="clothes">تسوّق الملابس</button>
-      <button class="btn ghost" data-goto="all">شوف كل المنتجات</button>
+      <h1>نفس الفستان…<br>بكل <em>ألوانه</em> قدامك</h1>
+      <p>اتفرجي على الفستان وهو بيتبدل لون ورا لون على الشماعة، واختاري اللون اللي يشبهك. ملابس وشوزات وشنط للحريمي والرجالي والأطفال.</p>
+      <div class="hero-product">
+        <div class="hp-name">فستان ميدي انسيابي — <span class="hp-color" id="heroColorName">أحمر</span></div>
+        <div class="hp-price">899 جنيه <s>1199 جنيه</s></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#product/1">شوفي المنتج</a>
+        <button class="btn light" data-goto="clothes">تسوّقي الملابس</button>
+      </div>
+    </div>
+    <div class="stage" id="dressStage">
+      <div class="rail"></div>
+      <div class="floor"></div>
+      <span class="color-tag" id="stageColorTag">اللون: أحمر</span>
+      <div class="dress-move" id="dressMove" role="link" tabindex="0" aria-label="فستان ميدي انسيابي — افتحي صفحة المنتج" title="شوفي المنتج">
+        <img id="dressImg" src="https://paradigme.fr/cdn/shop/files/PARAD18242_4c215d48-e707-48cb-9837-9b195ea78b4b.jpg?v=1742685469&width=1080" alt="فستان متعلق على شماعة" fetchpriority="high">
+        <img class="hanger-top" src="https://paradigme.fr/cdn/shop/files/PARAD18242_4c215d48-e707-48cb-9837-9b195ea78b4b.jpg?v=1742685469&width=1080" alt="" aria-hidden="true">
+      </div>
+      <div class="stage-ui">
+        <div class="color-dots" id="colorDots" role="tablist" aria-label="ألوان الفستان"></div>
+        <button class="pause-btn" id="stagePause" aria-label="إيقاف حركة العرض" title="إيقاف / تشغيل">⏸</button>
+      </div>
     </div>
   </section>
 
@@ -1064,6 +1102,112 @@ if (window.matchMedia('(max-width:760px)').matches){
 
 buildSidebar();
 drawCart();
+
+/* ===== Hanger dress showcase: enters, holds 5s in the middle, exits, next colour from the other side ===== */
+const DRESS_COLORS = [
+  {name:'أحمر',        filter:'none',                                          dot:'#d92323', tint:'#fde8e4'},
+  {name:'أزرق',        filter:'hue-rotate(218deg) saturate(1.05)',             dot:'#2456c8', tint:'#e3ebfd'},
+  {name:'أخضر',        filter:'hue-rotate(128deg) saturate(.85) brightness(.95)', dot:'#1e8a4c', tint:'#e2f4e7'},
+  {name:'موف',         filter:'hue-rotate(282deg) saturate(.75) brightness(1.02)', dot:'#8e5bb5', tint:'#f0e7fa'},
+  {name:'وردي',        filter:'hue-rotate(322deg) saturate(.8) brightness(1.18)',  dot:'#f28bb4', tint:'#fdeaf2'}
+];
+const HOLD_MS = 5000, ENTER_MS = 1150, EXIT_MS = 950;
+let stageGen = 0, stagePaused = false, stageHover = false, stageVisible = true, currentAnims = [];
+function stageEl(id){ return document.getElementById(id); }
+function setDressColor(i){
+  const c = DRESS_COLORS[i];
+  stageEl('dressImg').style.filter = c.filter;
+  stageEl('dressStage').style.setProperty('--tint', c.tint);
+  stageEl('heroColorName').textContent = c.name;
+  stageEl('stageColorTag').textContent = 'اللون: ' + c.name;
+  document.querySelectorAll('#colorDots button').forEach((b,j)=>b.classList.toggle('active', j===i));
+}
+function runAnim(el, frames, dur, easing){
+  const a = el.animate(frames, {duration:dur, easing:easing, fill:'forwards'});
+  currentAnims.push(a);
+  if (stagePaused || stageHover) a.pause();
+  return a.finished.catch(()=>{}).finally(()=>{ currentAnims = currentAnims.filter(x=>x!==a); });
+}
+function holdWait(ms, gen){
+  return new Promise(resolve=>{
+    let left = ms, last = performance.now();
+    (function tick(now){
+      if (gen !== stageGen) return resolve(false);
+      const dt = now - last; last = now;
+      const homeShown = !stageEl('homeView').hidden;
+      if (!stagePaused && !stageHover && stageVisible && homeShown) left -= dt;
+      if (left <= 0) return resolve(true);
+      requestAnimationFrame(tick);
+    })(performance.now());
+  });
+}
+async function dressShowcase(startIdx){
+  const gen = ++stageGen;
+  const move = stageEl('dressMove');
+  currentAnims.forEach(a=>a.cancel()); currentAnims = [];
+  let idx = startIdx || 0, dir = 1; /* dir=1: enters from the right, exits left; then flips */
+  while (gen === stageGen){
+    setDressColor(idx);
+    const fromX = dir * 165, toX = -dir * 165;
+    await runAnim(move, [
+      {transform:'translateX(calc(-50% + ' + fromX + '%)) rotate(' + (-dir*3) + 'deg)'},
+      {transform:'translateX(calc(-50% + ' + (-dir*2) + '%)) rotate(' + (dir*1.4) + 'deg)', offset:.72},
+      {transform:'translateX(-50%) rotate(0deg)'}
+    ], ENTER_MS, 'cubic-bezier(.22,.9,.28,1)');
+    if (gen !== stageGen) return;
+    const sway = move.animate([
+      {transform:'translateX(-50%) rotate(-.7deg)'},
+      {transform:'translateX(-50%) rotate(.7deg)'}
+    ], {duration:2600, direction:'alternate', iterations:Infinity, easing:'ease-in-out'});
+    currentAnims.push(sway);
+    if (stagePaused || stageHover) sway.pause();
+    const held = await holdWait(HOLD_MS, gen);
+    sway.cancel(); currentAnims = currentAnims.filter(x=>x!==sway);
+    if (!held || gen !== stageGen) return;
+    await runAnim(move, [
+      {transform:'translateX(-50%) rotate(0deg)'},
+      {transform:'translateX(calc(-50% + ' + (toX*.25) + '%)) rotate(' + (-dir*1.6) + 'deg)', offset:.3},
+      {transform:'translateX(calc(-50% + ' + toX + '%)) rotate(' + (dir*3.2) + 'deg)'}
+    ], EXIT_MS, 'cubic-bezier(.55,.06,.68,.19)');
+    if (gen !== stageGen) return;
+    idx = (idx + 1) % DRESS_COLORS.length;
+    dir = -dir;
+  }
+}
+function initShowcase(){
+  const dots = stageEl('colorDots');
+  DRESS_COLORS.forEach((c,i)=>{
+    const b = document.createElement('button');
+    b.style.background = c.dot; b.title = c.name; b.setAttribute('aria-label','عرض اللون ' + c.name);
+    b.onclick = ()=>{ stagePaused = false; stageEl('stagePause').textContent = '⏸'; dressShowcase(i); };
+    dots.appendChild(b);
+  });
+  const move = stageEl('dressMove'), stage = stageEl('dressStage');
+  const goDress = ()=>{ location.hash = '#product/1'; };
+  move.addEventListener('click', goDress);
+  move.addEventListener('keydown', e=>{ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); goDress(); } });
+  stage.addEventListener('pointerenter', ()=>{ stageHover = true; currentAnims.forEach(a=>a.pause()); });
+  stage.addEventListener('pointerleave', ()=>{ stageHover = false; if (!stagePaused) currentAnims.forEach(a=>a.play()); });
+  stageEl('stagePause').onclick = ()=>{
+    stagePaused = !stagePaused;
+    stageEl('stagePause').textContent = stagePaused ? '▶' : '⏸';
+    stageEl('stagePause').setAttribute('aria-label', stagePaused ? 'تشغيل حركة العرض' : 'إيقاف حركة العرض');
+    currentAnims.forEach(a=> stagePaused ? a.pause() : a.play());
+  };
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{ stageVisible = es[0].isIntersecting; },{threshold:.15}).observe(stage);
+  }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setDressColor(0);
+    move.style.transform = 'translateX(-50%)';
+    stageEl('stagePause').style.display = 'none';
+    document.querySelectorAll('#colorDots button').forEach((b,i)=>{ b.onclick = ()=>setDressColor(i); });
+    return;
+  }
+  dressShowcase(0);
+}
+initShowcase();
+
 route();
 </script>
 </body>
