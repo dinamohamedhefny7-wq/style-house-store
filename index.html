@@ -158,6 +158,54 @@ footer button:hover{color:#f0c987}
 .similar h2{font-size:clamp(22px,3.6vw,30px);font-weight:900;margin-bottom:18px}
 .p-sticky{display:none}
 
+
+/* Hamburger + sidebar */
+.hamburger{width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0;transition:.2s}
+.hamburger span{display:block;width:20px;height:2.6px;border-radius:99px;background:var(--ink)}
+.hamburger:hover{border-color:var(--accent)}
+.side-wrap{position:fixed;inset:0;z-index:97;visibility:hidden}
+.side-wrap.open{visibility:visible}
+.side-bg{position:absolute;inset:0;background:rgba(26,17,13,.55);opacity:0;transition:opacity .3s}
+.side-wrap.open .side-bg{opacity:1}
+.sidebar{position:absolute;top:0;inset-inline-start:0;height:100dvh;width:min(340px,88vw);background:var(--bg);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s ease;box-shadow:-16px 0 44px rgba(0,0,0,.22);overflow:auto}
+[dir="rtl"] .sidebar{transform:translateX(105%)}
+.side-wrap.open .sidebar{transform:none}
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.side-head .logo{font-size:23px}
+.side-nav{padding:14px 16px 24px;display:grid;gap:4px}
+.side-link{display:flex;align-items:center;gap:10px;width:100%;text-align:start;font-weight:900;font-size:17px;padding:13px 14px;border-radius:14px;transition:.18s}
+.side-link:hover,.side-link.active{background:#fff;color:var(--accent)}
+.side-sub{display:flex;gap:6px;flex-wrap:wrap;padding:2px 14px 12px}
+.side-sub button{font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.side-sub button:hover{border-color:var(--accent);color:var(--accent)}
+.side-sep{border-top:1px solid var(--line);margin:10px 4px}
+
+/* Category / list pages */
+.page{padding:22px 0 54px;animation:rise .45s ease both}
+.crumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:800;font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.crumbs button{font-weight:800;color:var(--muted);padding:2px 4px}
+.crumbs button:hover{color:var(--accent)}
+.crumbs .cur{color:var(--accent)}
+.cat-hero{position:relative;border-radius:28px;overflow:hidden;min-height:250px;display:flex;align-items:flex-end;box-shadow:var(--shadow);margin-bottom:26px}
+.cat-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,14,10,.76),rgba(24,14,10,.18) 62%,transparent)}
+.cat-hero .ch-body{position:relative;z-index:2;color:#fff;padding:28px}
+.cat-hero h1{font-size:clamp(30px,5.4vw,46px);font-weight:900;line-height:1.25}
+.cat-hero p{font-weight:700;opacity:.95;max-width:560px}
+.subcat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.subcat{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.1;text-align:start;padding:0;box-shadow:0 8px 22px rgba(60,38,24,.12)}
+.subcat img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.subcat:hover img{transform:scale(1.07)}
+.subcat::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,14,10,.74),transparent 64%)}
+.subcat .sc-label{position:absolute;z-index:2;bottom:14px;inset-inline-start:16px;color:#fff;font-size:22px;font-weight:900}
+.subcat .sc-count{position:absolute;z-index:2;bottom:46px;inset-inline-start:16px;color:#f3dfc8;font-size:13px;font-weight:800}
+.page h2.sec-title{font-size:clamp(23px,3.8vw,32px);font-weight:900;margin-bottom:16px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;margin-bottom:20px}
+.toolbar .flabel{font-weight:900;font-size:14px;color:var(--muted)}
+.toolbar select{margin-inline-start:auto;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;color:var(--ink);outline:none}
+.page-head h1{font-size:clamp(27px,4.6vw,38px);font-weight:900;line-height:1.3}
+.page-head p{color:var(--muted);font-weight:700;margin:4px 0 18px}
+
 /* Cart drawer */
 .drawer-wrap{position:fixed;inset:0;z-index:95;display:none}
 .drawer-wrap.open{display:block}
@@ -207,6 +255,11 @@ footer button:hover{color:#f0c987}
   .p-sticky{display:flex;align-items:center;gap:12px;position:fixed;bottom:0;inset-inline:0;z-index:80;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(60,38,24,.13)}
   .p-sticky .sp{font-weight:900;font-size:20px;color:var(--accent);white-space:nowrap}
   .p-sticky .btn{flex:1;justify-content:center;padding:14px;font-size:16.5px}
+  .subcat-grid{grid-template-columns:1fr;gap:12px}
+  .subcat{aspect-ratio:16/8.5}
+  .cat-hero{min-height:210px}
+  .cat-hero .ch-body{padding:22px 20px}
+  .toolbar select{margin-inline-start:0}
   .frow .flabel{min-width:100%}
   .frow select{margin-inline-start:0}
 }
@@ -218,13 +271,13 @@ footer button:hover{color:#f0c987}
   <div class="topbar">شحن مجاني للطلبات فوق <b>١٥٠٠ جنيه</b> — والدفع عند الاستلام متاح</div>
   <div class="wrap">
     <div class="hrow">
+      <button class="hamburger" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
       <a class="logo" href="#">ستايل <span>هاوس</span><small>STYLE HOUSE</small></a>
       <label class="hsearch">🔍<input id="searchInput" type="search" placeholder="دوّر على فستان، سنيكرز، شنطة..."></label>
       <button class="icon-btn" id="favBtn" title="المفضلة" aria-label="المفضلة">♡</button>
       <button class="icon-btn" id="cartBtn" title="السلة" aria-label="فتح السلة">🛍️<span class="cart-count" id="cartCount">0</span></button>
       <label class="hsearch mobile" style="display:none">🔍<input id="searchInputM" type="search" placeholder="دوّر على منتج..."></label>
     </div>
-    <nav class="main-nav" id="mainNav"></nav>
   </div>
 </header>
 
@@ -255,32 +308,14 @@ footer button:hover{color:#f0c987}
     </button>
   </section>
 
-  <section class="shop" id="shop">
+  <section class="shop" id="featured">
     <div class="sec-head">
       <div>
-        <h2 id="shopTitle">كل المنتجات</h2>
-        <p>اختار القسم، ودوّر وفرز على مزاجك</p>
+        <h2>منتجات مميزة ⭐</h2>
+        <p>مختارات مقترحة ليك من كل الأقسام</p>
       </div>
     </div>
-
-    <div class="filters">
-      <div class="frow" id="catRow"><span class="flabel">القسم</span></div>
-      <div class="frow" id="audRow"><span class="flabel">لمن؟</span></div>
-      <div class="frow" id="subRow" hidden><span class="flabel">النوع</span></div>
-      <div class="frow">
-        <span class="flabel">الترتيب</span>
-        <select id="sortSelect" aria-label="ترتيب المنتجات">
-          <option value="featured">الأبرز أولاً</option>
-          <option value="price-asc">السعر: من الأقل</option>
-          <option value="price-desc">السعر: من الأعلى</option>
-          <option value="discount">أكبر خصم</option>
-          <option value="rating">الأعلى تقييماً</option>
-        </select>
-      </div>
-    </div>
-
-    <p class="results-line" id="resultsLine"></p>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="featuredGrid"></div>
   </section>
 
   <section class="features">
@@ -290,6 +325,9 @@ footer button:hover{color:#f0c987}
     <div class="feature"><div class="fic">🧵</div><h3>خامات مضمونة</h3><p>كل قطعة مفحوصة قبل الشحن، وتفاصيل خامتها مكتوبة.</p></div>
   </section>
 </main>
+
+<!-- Category / subcategory / search pages (hash routes) -->
+<main class="wrap" id="pageView" hidden></main>
 
 <!-- Product details page (full page view, hash route #product/<id>) -->
 <main class="wrap" id="productView" hidden></main>
@@ -330,6 +368,18 @@ footer button:hover{color:#f0c987}
     <div class="copy">© ٢٠٢٦ ستايل هاوس — كل الحقوق محفوظة</div>
   </div>
 </footer>
+
+<!-- Sidebar navigation -->
+<div class="side-wrap" id="sideWrap" aria-hidden="true">
+  <div class="side-bg" id="sideBg"></div>
+  <aside class="sidebar" aria-label="قائمة التنقل">
+    <div class="side-head">
+      <span class="logo">ستايل <span>هاوس</span></span>
+      <button class="icon-btn" id="sideClose" aria-label="إغلاق القائمة">✕</button>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+  </aside>
+</div>
 
 <!-- Cart drawer -->
 <div class="drawer-wrap" id="drawerWrap">
@@ -532,11 +582,13 @@ const PRODUCTS = [
 ];
 
 /* ===================== حالة المتجر ===================== */
-const state = { cat:'all', aud:'all', sub:'all', query:'', sort:'featured', favOnly:false };
+const state = { sub:'all', query:'', sort:'featured' };
 const favorites = new Set();
 let cart = [];           /* {id, size, color, qty} */
 let current = null;      /* المنتج المفتوح في صفحة التفاصيل */
-let homeScroll = 0;      /* مكان السكرول في القائمة قبل فتح منتج */
+let currentRoute = {name:'home'};
+const scrollPositions = {};
+let lastHash = location.hash || '#';
 let internalNav = 0;     /* عدد مرات التنقل داخل الموقع لزر الرجوع */
 let suppressRestore = false;
 let selSize = '', selColor = '', selQty = 1;
@@ -557,72 +609,137 @@ function starsHTML(p){
     ' <span>' + p.rating.toLocaleString('ar-EG') + ' (' + p.reviews.toLocaleString('ar-EG') + ' تقييم)</span>';
 }
 
-/* ===================== أزرار التنقل والفلاتر ===================== */
-function buildChips(rowId, items, key){
-  const row = $(rowId);
-  row.querySelectorAll('.chip').forEach(c => c.remove());
-  items.forEach(([val, label]) => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (state[key] === val ? ' active' : '');
-    b.textContent = label;
-    b.onclick = () => { ensureHome(); state[key] = val; if (key === 'cat' && val !== 'clothes') state.sub = 'all'; render(); };
-    row.appendChild(b);
-  });
+/* ===================== التنقل والصفحات ===================== */
+const CAT_META = {
+  clothes:{label:'الملابس', icon:'👗', img:'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1400&q=80',
+           desc:'ملابس خروج وبيت للحريمي والرجالي والأطفال، بخامات مريحة وأسعار واضحة.'},
+  shoes:{label:'الشوزات', icon:'👟', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=80',
+         desc:'سنيكرز وشوزات كلاسيك وصنادل للعيلة كلها، مريحة من أول لبسة.'},
+  bags:{label:'الشنط', icon:'👜', img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=80',
+        desc:'شنط يد وظهر وكروس للحريمي والرجالي والأطفال، لكل خروجة شنطتها.'}
+};
+
+function navigate(hash){
+  closeSidebar();
+  if (location.hash === hash) route(true);
+  else { internalNav++; location.hash = hash; }
 }
-function buildNav(){
-  const nav = $('mainNav');
-  nav.innerHTML = '';
-  [['all','الكل'],['clothes','الملابس 👗'],['shoes','الشوزات 👟'],['bags','الشنط 👜']].forEach(([val,label]) => {
-    const b = document.createElement('button');
-    b.className = state.cat === val ? 'active' : '';
-    b.textContent = label;
-    b.onclick = () => { ensureHome(); state.cat = val; if (val !== 'clothes') state.sub = 'all'; render(); scrollShop(); };
-    nav.appendChild(b);
-  });
+function sortedList(list){
+  const out = list.slice();
+  if (state.sort === 'price-asc')  out.sort((a,b) => a.price - b.price);
+  if (state.sort === 'price-desc') out.sort((a,b) => b.price - a.price);
+  if (state.sort === 'discount')   out.sort((a,b) => discount(b) - discount(a));
+  if (state.sort === 'rating')     out.sort((a,b) => b.rating - a.rating);
+  return out;
 }
-function scrollShop(){ $('shop').scrollIntoView({behavior:'smooth'}); }
-
-/* ===================== عرض المنتجات ===================== */
-function filtered(){
-  let list = PRODUCTS.filter(p =>
-    (state.cat === 'all' || p.cat === state.cat) &&
-    (state.aud === 'all' || p.aud === state.aud) &&
-    (state.cat !== 'clothes' || state.sub === 'all' || p.sub === state.sub) &&
-    (!state.favOnly || favorites.has(p.id)) &&
-    (!state.query || (p.name + ' ' + catLabel(p) + ' ' + p.desc).includes(state.query))
-  );
-  if (state.sort === 'price-asc')  list.sort((a,b) => a.price - b.price);
-  if (state.sort === 'price-desc') list.sort((a,b) => b.price - a.price);
-  if (state.sort === 'discount')   list.sort((a,b) => discount(b) - discount(a));
-  if (state.sort === 'rating')     list.sort((a,b) => b.rating - a.rating);
-  return list;
-}
-
-function render(){
-  buildNav();
-  buildChips('catRow', [['all','الكل'],['clothes','ملابس'],['shoes','شوزات'],['bags','شنط']], 'cat');
-  buildChips('audRow', [['all','الكل'],['women','حريمي'],['men','رجالي'],['kids','أطفال']], 'aud');
-  const subRow = $('subRow');
-  subRow.hidden = state.cat !== 'clothes';
-  if (!subRow.hidden) buildChips('subRow', [['all','الكل'],['outing','خروج'],['home','بيت']], 'sub');
-
-  let title = state.cat === 'all' ? 'كل المنتجات' : CATS[state.cat];
-  if (state.aud !== 'all') title += ' — ' + AUDS[state.aud];
-  if (state.cat === 'clothes' && state.sub !== 'all') title += ' (' + SUBS[state.sub] + ')';
-  if (state.favOnly) title = 'المفضلة ♡';
-  $('shopTitle').textContent = title;
-
-  const list = filtered();
-  $('resultsLine').innerHTML = 'بنعرض <b>' + list.length.toLocaleString('ar-EG') + '</b> منتج' +
-    (state.query ? ' لبحث «' + state.query + '»' : '');
-
-  const grid = $('grid');
+function fillGrid(grid, list, emptyMsg){
   grid.innerHTML = '';
   if (!list.length){
-    grid.innerHTML = '<div class="empty">مفيش منتجات مطابقة دلوقتي 😕<br>جرّب تغيّر الفلاتر أو كلمة البحث.</div>';
+    grid.innerHTML = '<div class="empty">' + (emptyMsg || 'مفيش منتجات هنا دلوقتي 😕') + '</div>';
     return;
   }
   list.forEach((p, i) => grid.appendChild(makeCard(p, i)));
+}
+function crumbsHTML(items){
+  return '<nav class="crumbs" aria-label="مسار التنقل">' + items.map((it, i) =>
+    (i ? '<span>‹</span>' : '') +
+    (it[1] ? '<button data-nav="' + it[1] + '">' + it[0] + '</button>'
+           : '<span class="cur">' + it[0] + '</span>')
+  ).join('') + '</nav>';
+}
+function bindNav(root){
+  root.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => navigate(b.dataset.nav));
+}
+function toolbarHTML(showSub){
+  let h = '<div class="toolbar">';
+  if (showSub){
+    h += '<span class="flabel">النوع</span>' +
+      [['all','الكل'],['outing','خروج'],['home','بيت']].map(([v,l]) =>
+        '<button class="chip' + (state.sub === v ? ' active' : '') + '" data-sub="' + v + '">' + l + '</button>').join('');
+  }
+  h += '<span class="flabel">الترتيب</span>' +
+    '<select id="pageSort" aria-label="ترتيب المنتجات">' +
+    [['featured','الأبرز أولاً'],['price-asc','السعر: من الأقل'],['price-desc','السعر: من الأعلى'],
+     ['discount','أكبر خصم'],['rating','الأعلى تقييماً']].map(([v,l]) =>
+      '<option value="' + v + '"' + (state.sort === v ? ' selected' : '') + '>' + l + '</option>').join('') +
+    '</select></div>';
+  return h;
+}
+function bindToolbar(rerender){
+  const sel = $('pageSort');
+  if (sel) sel.onchange = e => { state.sort = e.target.value; rerender(); };
+  document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { state.sub = b.dataset.sub; rerender(); });
+}
+function showOnly(viewId){
+  ['homeView','pageView','productView'].forEach(id => { $(id).hidden = id !== viewId; });
+  if (viewId !== 'productView'){ current = null; $('productView').innerHTML = ''; }
+}
+
+function renderHome(){
+  currentRoute = {name:'home'};
+  showOnly('homeView');
+  document.title = 'ستايل هاوس — ملابس وشوزات وشنط';
+  const featured = PRODUCTS.slice()
+    .sort((a,b) => (discount(b) - discount(a)) || (b.rating - a.rating)).slice(0, 8);
+  fillGrid($('featuredGrid'), featured);
+}
+
+function renderCategory(cat){
+  currentRoute = {name:'category', cat};
+  showOnly('pageView');
+  const meta = CAT_META[cat];
+  document.title = meta.label + ' — ستايل هاوس';
+  const subCards = Object.keys(AUDS).map(aud => {
+    const items = PRODUCTS.filter(p => p.cat === cat && p.aud === aud);
+    return '<button class="subcat" data-nav="#category/' + cat + '/' + aud + '">' +
+      '<img src="' + items[0].img + '" alt="' + CATS[cat] + ' ' + AUDS[aud] + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
+      '<span class="sc-count">' + items.length.toLocaleString('ar-EG') + ' منتج</span>' +
+      '<span class="sc-label">' + CATS[cat] + ' ' + AUDS[aud] + '</span></button>';
+  }).join('');
+  const view = $('pageView');
+  view.innerHTML = '<section class="page">' +
+    crumbsHTML([['الرئيسية','#'],[meta.label,null]]) +
+    '<div class="cat-hero"><img src="' + meta.img + '" alt="' + meta.label + '">' +
+      '<div class="ch-body"><h1>' + meta.label + ' ' + meta.icon + '</h1><p>' + meta.desc + '</p></div></div>' +
+    '<h2 class="sec-title">تسوّق ' + meta.label + ' حسب</h2>' +
+    '<div class="subcat-grid">' + subCards + '</div>' +
+    '<h2 class="sec-title">مقترح ليك من ' + meta.label + '</h2>' +
+    '<div class="grid" id="pageGrid"></div></section>';
+  bindNav(view);
+  const suggested = PRODUCTS.filter(p => p.cat === cat)
+    .sort((a,b) => (discount(b) - discount(a)) || (b.rating - a.rating)).slice(0, 4);
+  fillGrid($('pageGrid'), suggested);
+}
+
+function renderListPage(opts){
+  showOnly('pageView');
+  document.title = opts.title + ' — ستايل هاوس';
+  let list = opts.products;
+  if (opts.showSub && state.sub !== 'all') list = list.filter(p => p.sub === state.sub);
+  list = sortedList(list);
+  const view = $('pageView');
+  view.innerHTML = '<section class="page">' +
+    crumbsHTML(opts.crumbs) +
+    (opts.backHash ? '<button class="back-btn" data-nav="' + opts.backHash + '">→ ' + opts.backLabel + '</button>' : '') +
+    '<div class="page-head"><h1>' + opts.title + '</h1><p>' + opts.subtitle + '</p></div>' +
+    toolbarHTML(opts.showSub) +
+    '<p class="results-line">بنعرض <b>' + list.length.toLocaleString('ar-EG') + '</b> منتج</p>' +
+    '<div class="grid" id="pageGrid"></div></section>';
+  bindNav(view);
+  bindToolbar(() => renderListPage(opts));
+  fillGrid($('pageGrid'), list, opts.emptyMsg);
+}
+
+function renderSubcategory(cat, aud){
+  currentRoute = {name:'subcategory', cat, aud};
+  renderListPage({
+    title: CATS[cat] + ' ' + AUDS[aud],
+    subtitle: 'منتجات ' + CATS[cat] + ' ' + AUDS[aud] + ' المقترحة ليك',
+    products: PRODUCTS.filter(p => p.cat === cat && p.aud === aud),
+    crumbs: [['الرئيسية','#'],[CAT_META[cat].label,'#category/' + cat],[AUDS[aud],null]],
+    backHash: '#category/' + cat, backLabel: 'رجوع لقسم ' + CAT_META[cat].label,
+    showSub: cat === 'clothes'
+  });
 }
 
 function makeCard(p, i){
@@ -651,7 +768,7 @@ function makeCard(p, i){
     card.querySelector('.heart').onclick = e => {
       e.stopPropagation();
       favorites.has(p.id) ? favorites.delete(p.id) : favorites.add(p.id);
-      if ($('productView').hidden) render();
+      if (currentRoute.name === 'favorites') route(true);
       else { const h = e.currentTarget; h.classList.toggle('on', favorites.has(p.id)); h.textContent = favorites.has(p.id) ? '♥' : '♡'; }
     };
     card.querySelector('.quick-add').onclick = e => {
@@ -662,47 +779,88 @@ function makeCard(p, i){
 }
 
 /* ===================== صفحة تفاصيل المنتج ===================== */
-function goProduct(id){
-  if ($('productView').hidden) homeScroll = window.scrollY;
-  internalNav++;
-  location.hash = '#product/' + id;
-}
-function goBack(){
+function goProduct(id){ navigate('#product/' + id); }
+function goBack(fallbackHash){
   if (internalNav > 0){ internalNav--; history.back(); }
-  else location.hash = '';
+  else location.hash = fallbackHash || '';
 }
-function route(){
-  const m = location.hash.match(/^#product\/(\d+)$/);
-  const p = m ? byId(+m[1]) : null;
-  if (p) showProduct(p);
-  else showHome();
-}
-function showHome(){
-  if ($('productView').hidden && !current) return;
-  current = null;
-  $('productView').hidden = true;
-  $('productView').innerHTML = '';
-  $('homeView').hidden = false;
-  document.title = 'ستايل هاوس — ملابس وشوزات وشنط';
-  render();
-  if (suppressRestore){ suppressRestore = false; return; }
-  window.scrollTo(0, homeScroll);
+function route(preserveScroll){
+  const hash = location.hash || '#';
+  if (!preserveScroll && hash !== lastHash) scrollPositions[lastHash] = window.scrollY;
+  lastHash = hash;
+  closeSidebar();
+  let m;
+  if ((m = hash.match(/^#product\/(\d+)$/)) && byId(+m[1])){
+    showProduct(byId(+m[1]));
+    window.scrollTo(0, 0);
+    return;
+  }
+  if ((m = hash.match(/^#category\/(clothes|shoes|bags)\/(women|men|kids)$/))){
+    renderSubcategory(m[1], m[2]);
+  } else if ((m = hash.match(/^#category\/(clothes|shoes|bags)$/))){
+    renderCategory(m[1]);
+    window.scrollTo(0, 0);
+    return;
+  } else if ((m = hash.match(/^#audience\/(women|men|kids)$/))){
+    currentRoute = {name:'audience', aud:m[1]};
+    renderListPage({
+      title: 'تسوّق ' + AUDS[m[1]],
+      subtitle: 'كل الملابس والشوزات والشنط الـ' + AUDS[m[1]],
+      products: PRODUCTS.filter(p => p.aud === m[1]),
+      crumbs: [['الرئيسية','#'],[AUDS[m[1]],null]],
+      backHash: '#', backLabel: 'رجوع للرئيسية', showSub: false
+    });
+  } else if (hash === '#all'){
+    currentRoute = {name:'all'};
+    renderListPage({
+      title: 'كل المنتجات', subtitle: 'كل منتجات ستايل هاوس في مكان واحد',
+      products: PRODUCTS,
+      crumbs: [['الرئيسية','#'],['كل المنتجات',null]],
+      backHash: '#', backLabel: 'رجوع للرئيسية', showSub: false
+    });
+  } else if (hash === '#favorites'){
+    currentRoute = {name:'favorites'};
+    renderListPage({
+      title: 'المفضلة ♡', subtitle: 'المنتجات اللي علّمت عليها بقلب',
+      products: PRODUCTS.filter(p => favorites.has(p.id)),
+      crumbs: [['الرئيسية','#'],['المفضلة',null]],
+      backHash: '#', backLabel: 'رجوع للرئيسية', showSub: false,
+      emptyMsg: 'المفضلة فاضية لسه ♡<br>دوس على القلب في أي منتج يعجبك وهيظهر هنا.'
+    });
+  } else if ((m = hash.match(/^#search\/(.+)$/))){
+    const q = decodeURIComponent(m[1]);
+    state.query = q;
+    $('searchInput').value = q; $('searchInputM').value = q;
+    currentRoute = {name:'search', query:q};
+    renderListPage({
+      title: 'نتائج البحث عن «' + q + '»',
+      subtitle: 'منتجات مطابقة لبحثك في كل الأقسام',
+      products: PRODUCTS.filter(p => (p.name + ' ' + catLabel(p) + ' ' + p.desc).includes(q)),
+      crumbs: [['الرئيسية','#'],['البحث',null]],
+      backHash: '#', backLabel: 'رجوع للرئيسية', showSub: false,
+      emptyMsg: 'مفيش منتجات مطابقة لبحث «' + q + '» 😕<br>جرّب كلمة تانية.'
+    });
+  } else {
+    renderHome();
+  }
+  if (!preserveScroll) window.scrollTo(0, scrollPositions[hash] || 0);
 }
 function showProduct(p){
   current = p;
   selSize = p.sizes[Math.min(1, p.sizes.length - 1)];
   selColor = p.colors[0];
   selQty = 1;
-  $('homeView').hidden = true;
+  currentRoute = {name:'product', id:p.id};
+  showOnly('productView');
   const view = $('productView');
-  view.hidden = false;
   document.title = p.name + ' — ستايل هاوس';
   const badge = p.badge === 'sale' && discount(p)
     ? '<span class="badge sale">خصم ' + discount(p).toLocaleString('ar-EG') + '٪</span>'
     : p.badge === 'new' ? '<span class="badge new">جديد ✨</span>' : '';
   view.innerHTML =
     '<section class="product-page">' +
-      '<button class="back-btn" id="pBack">→ رجوع للمنتجات</button>' +
+      crumbsHTML([['الرئيسية','#'],[CAT_META[p.cat].label,'#category/' + p.cat],[AUDS[p.aud],'#category/' + p.cat + '/' + p.aud],[p.name,null]]) +
+      '<button class="back-btn" id="pBack">→ رجوع لـ' + CATS[p.cat] + ' ' + AUDS[p.aud] + '</button>' +
       '<div class="p-grid">' +
         '<div class="p-media">' + badge +
           '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
@@ -742,7 +900,8 @@ function showProduct(p){
   const similar = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat && x.aud === p.aud);
   const pool = similar.length ? similar : PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat);
   pool.slice(0, 4).forEach((x, i) => $('similarGrid').appendChild(makeCard(x, i)));
-  $('pBack').onclick = goBack;
+  bindNav(view);
+  $('pBack').onclick = () => goBack('#category/' + p.cat + '/' + p.aud);
   $('qtyPlus').onclick = () => { selQty = Math.min(selQty + 1, 10); $('qtyVal').textContent = selQty.toLocaleString('ar-EG'); };
   $('qtyMinus').onclick = () => { selQty = Math.max(selQty - 1, 1); $('qtyVal').textContent = selQty.toLocaleString('ar-EG'); };
   const add = () => addToCart(current, selSize, selColor, selQty);
@@ -754,7 +913,6 @@ function showProduct(p){
     e.currentTarget.textContent = favorites.has(p.id) ? '♥' : '♡';
     toast(favorites.has(p.id) ? 'اتضاف للمفضلة ♥' : 'اتشال من المفضلة');
   };
-  window.scrollTo(0, 0);
 }
 function drawOptions(){
   const sBox = $('mSizes'); sBox.innerHTML = '';
@@ -774,16 +932,7 @@ function drawOptions(){
     cBox.appendChild(b);
   });
 }
-window.addEventListener('hashchange', route);
-/* أي تنقل من الهيدر/الفلاتر وانت في صفحة منتج يرجعك للقائمة الأول */
-function ensureHome(){
-  if (!$('productView').hidden){
-    suppressRestore = true;
-    internalNav = 0;
-    location.hash = '';
-    showHome();
-  }
-}
+window.addEventListener('hashchange', () => route());
 
 /* ===================== السلة ===================== */
 function addToCart(p, size, color, qty){
@@ -839,36 +988,65 @@ $('checkoutBtn').onclick = () => {
   toast('دي نسخة تجريبية للعرض — إتمام الطلب هيتفعّل عند الإطلاق ✅');
 };
 
-/* ===================== بحث / فرز / تنقل سريع ===================== */
-function bindSearch(input, other){
-  input.addEventListener('input', () => {
-    ensureHome();
-    state.query = input.value.trim();
-    other.value = input.value;
-    render();
+/* ===================== السايدبار / بحث / تنقل سريع ===================== */
+function buildSidebar(){
+  const nav = $('sideNav');
+  let h = '<button class="side-link" data-nav="#">🏠 الرئيسية</button>';
+  Object.keys(CAT_META).forEach(cat => {
+    h += '<button class="side-link" data-nav="#category/' + cat + '">' + CAT_META[cat].icon + ' ' + CAT_META[cat].label + '</button>' +
+      '<div class="side-sub">' + Object.keys(AUDS).map(aud =>
+        '<button data-nav="#category/' + cat + '/' + aud + '">' + AUDS[aud] + '</button>').join('') + '</div>';
   });
+  h += '<div class="side-sep"></div>' +
+    '<button class="side-link" data-nav="#all">🛍️ كل المنتجات</button>' +
+    '<button class="side-link" data-nav="#favorites">♡ المفضلة</button>' +
+    '<button class="side-link" id="sideCart">🛒 السلة</button>';
+  nav.innerHTML = h;
+  bindNav(nav);
+  $('sideCart').onclick = () => { closeSidebar(); openCart(); };
+}
+function openSidebar(){
+  $('sideWrap').classList.add('open');
+  $('sideWrap').setAttribute('aria-hidden','false');
+  $('menuBtn').setAttribute('aria-expanded','true');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar(){
+  const w = $('sideWrap');
+  if (!w || !w.classList.contains('open')) return;
+  w.classList.remove('open');
+  w.setAttribute('aria-hidden','true');
+  $('menuBtn').setAttribute('aria-expanded','false');
+  if (!$('drawerWrap').classList.contains('open')) document.body.style.overflow = '';
+}
+$('menuBtn').onclick = openSidebar;
+$('sideClose').onclick = closeSidebar;
+$('sideBg').onclick = closeSidebar;
+
+let searchTimer;
+function bindSearch(input, other){
+  const go = () => {
+    const q = input.value.trim();
+    other.value = input.value;
+    if (!q){ if (currentRoute.name === 'search') navigate('#'); return; }
+    const target = '#search/' + encodeURIComponent(q);
+    if (currentRoute.name === 'search'){
+      history.replaceState(null, '', target);
+      lastHash = target;
+      route(true);
+    } else navigate(target);
+  };
+  input.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(go, 350); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter'){ clearTimeout(searchTimer); go(); } });
 }
 bindSearch($('searchInput'), $('searchInputM'));
 bindSearch($('searchInputM'), $('searchInput'));
-$('sortSelect').onchange = e => { ensureHome(); state.sort = e.target.value; render(); };
-$('favBtn').onclick = () => {
-  ensureHome();
-  state.favOnly = !state.favOnly;
-  $('favBtn').textContent = state.favOnly ? '♥' : '♡';
-  render(); scrollShop();
-};
+$('favBtn').onclick = () => navigate('#favorites');
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => {
-  ensureHome();
-  state.cat = b.dataset.goto; state.favOnly = false;
-  if (state.cat !== 'clothes') state.sub = 'all';
-  render(); scrollShop();
+  navigate(b.dataset.goto === 'all' ? '#all' : '#category/' + b.dataset.goto);
 });
-document.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => {
-  ensureHome();
-  state.aud = b.dataset.aud; state.favOnly = false;
-  render(); scrollShop();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeCart(); } });
+document.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => navigate('#audience/' + b.dataset.aud));
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeCart(); closeSidebar(); } });
 
 let toastTimer;
 function toast(msg){
@@ -884,7 +1062,7 @@ if (window.matchMedia('(max-width:760px)').matches){
   document.querySelector('.hsearch.mobile').style.display = 'flex';
 }
 
-render();
+buildSidebar();
 drawCart();
 route();
 </script>
