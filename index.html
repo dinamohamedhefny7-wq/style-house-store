@@ -69,17 +69,14 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 .flip-stage .rail::after{inset-inline-end:6%}
 .flip-stage .floor{position:absolute;bottom:5.5%;inset-inline:16%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,35,.28),transparent 70%);z-index:0;will-change:transform,opacity}
 .flip-stack{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;pointer-events:none}
-.flip-layer{position:absolute;top:5%;left:50%;height:90%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 12%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.flip-layer{background:transparent;box-shadow:none;position:absolute;top:5%;left:50%;height:90%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 12%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
 .flip-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;pointer-events:none;user-select:none;-webkit-user-drag:none}
 /* خلفية طبقة الفستان بلون الصفحة نفسه: صورة الشماعة البيضاء بتندمج فيها
    بـmultiply فمفيش أي مستطيل باين حوالين الفستان */
-.flip-layer.is-dress{background:var(--bg);border-radius:0;box-shadow:none;overflow:visible}
+.flip-layer.is-dress{background:transparent;border-radius:0;box-shadow:none;overflow:visible}
 .flip-layer.is-dress img{object-fit:contain;mix-blend-mode:multiply;border-radius:0;box-shadow:none}
 .flip-layer img.hanger-top{clip-path:polygon(47% 10%,54% 10%,55% 16.5%,72% 23.5%,74.5% 26.5%,67% 26.5%,58% 20.5%,42% 20.5%,33% 26.5%,25.5% 26.5%,28% 23.5%,45% 16.5%)}
 .flip-layer:not(.is-dress)::before{content:'';position:absolute;left:50%;top:-20px;width:3px;height:24px;border-radius:99px;background:#8a6a4d;transform:translateX(-50%);z-index:-1}
-.flip-layer:not(.is-dress)::after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(105deg,rgba(70,45,30,.28),transparent 55%);opacity:0;transition:opacity .6s ease;pointer-events:none}
-.flip-layer.is-behind:not(.is-dress)::after{opacity:.55}
-.flip-layer.is-back:not(.is-dress)::after{opacity:.9}
 .flip-stage .color-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:6;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
 .flip-stage .pause-btn{position:absolute;bottom:16px;inset-inline-end:16px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);font-size:15px;display:grid;place-items:center;color:var(--ink)}
 .flip-stage .badge{z-index:6}
@@ -156,6 +153,10 @@ footer button:hover{color:#f0c987}
 .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
 .p-media{position:relative;border-radius:26px;overflow:hidden;background:#f1e8dd;box-shadow:var(--shadow);aspect-ratio:3/3.4}
 .p-media img{width:100%;height:100%;object-fit:cover}
+.p-media .p-img{transition:filter .45s ease,transform .45s ease}
+.p-media .color-tag{position:absolute;top:16px;inset-inline-end:16px;z-index:6;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
+@keyframes colorPulse{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+.p-media .p-img.pulse{animation:colorPulse .45s ease}
 .p-media .badge{top:16px;inset-inline-start:16px;font-size:14px;padding:5px 16px}
 .p-body .card-cat{font-size:14px}
 .p-body h1{font-size:clamp(27px,4.4vw,38px);font-weight:900;line-height:1.3;margin:4px 0 8px}
@@ -259,8 +260,8 @@ footer button:hover{color:#f0c987}
 .drawer-foot .btn{width:100%;justify-content:center;margin-top:8px}
 .demo-note{text-align:center;font-size:13px;color:var(--muted);font-weight:700}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);z-index:120;background:var(--ink);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .35s ease;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,calc(100% + 48px));opacity:0;visibility:hidden;pointer-events:none;z-index:120;background:var(--ink);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .35s ease,opacity .3s ease,visibility 0s linear .35s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s ease,opacity .3s ease,visibility 0s}
 
 @media(max-width:760px){
   .hsearch{display:none}
@@ -284,6 +285,7 @@ footer button:hover{color:#f0c987}
   .p-sticky{display:flex;align-items:center;gap:12px;position:fixed;bottom:0;inset-inline:0;z-index:80;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(60,38,24,.13)}
   .p-sticky .sp{font-weight:900;font-size:20px;color:var(--accent);white-space:nowrap}
   .p-sticky .btn{flex:1;justify-content:center;padding:14px;font-size:16.5px}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
   .subcat-grid{grid-template-columns:1fr;gap:12px}
   .subcat{aspect-ratio:16/8.5}
   .cat-hero{min-height:210px}
@@ -433,7 +435,7 @@ footer button:hover{color:#f0c987}
   </aside>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ===================== بيانات المتجر (قابلة للتعديل) ===================== */
@@ -881,7 +883,7 @@ function route(preserveScroll){
 function showProduct(p){
   current = p;
   selSize = p.sizes[Math.min(1, p.sizes.length - 1)];
-  selColor = p.colors[0];
+  selColor = defaultColorFor(p);
   selQty = 1;
   currentRoute = {name:'product', id:p.id};
   showOnly('productView');
@@ -959,7 +961,7 @@ function drawOptions(){
     const b = document.createElement('button');
     b.className = 'color-btn' + (c === selColor ? ' active' : '');
     b.innerHTML = '<span class="swatch" style="background:' + (COLOR_HEX[c] || '#ccc') + '"></span>' + c;
-    b.onclick = () => { selColor = c; drawOptions(); jumpShowcaseColor(c); };
+    b.onclick = () => { selColor = c; drawOptions(); applyProductColor(c); };
     cBox.appendChild(b);
   });
 }
@@ -1079,13 +1081,18 @@ document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => {
 document.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => navigate('#audience/' + b.dataset.aud));
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeCart(); closeSidebar(); } });
 
-let toastTimer;
+let toastTimer, toastSeq = 0;
 function toast(msg){
   const t = $('toast');
+  const seq = ++toastSeq;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => {
+    if (seq !== toastSeq) return;
+    t.classList.remove('show');
+    setTimeout(() => { if (seq === toastSeq) t.textContent = ''; }, 400);
+  }, 2500);
 }
 
 /* إظهار بحث الموبايل في الشاشات الصغيرة */
@@ -1101,17 +1108,77 @@ drawCart();
    ~5 ثواني، وبعدين يتقلب بالجنب بالورب حوالين حافته فيبان أخوه اللي وراه
    ويتقدم قدامك. اتجاه التقليب بيتناوب يمين وشمال. */
 const DRESS_STAGE_IMG = 'https://paradigme.fr/cdn/shop/files/PARAD18242_4c215d48-e707-48cb-9837-9b195ea78b4b.jpg?v=1742685469&width=1080';
-/* فلاتر تقريبية لكل لون (demo) */
-const COLOR_FILTER = {
-  'أحمر':'none', 'وردي':'hue-rotate(322deg) saturate(.8) brightness(1.18)',
-  'أزرق':'hue-rotate(218deg) saturate(1.05)', 'سماوي':'hue-rotate(205deg) saturate(.55) brightness(1.22)',
-  'أخضر':'hue-rotate(128deg) saturate(.85) brightness(.95)', 'زيتي':'hue-rotate(72deg) sepia(.45) saturate(.75) brightness(.92)',
-  'موف':'hue-rotate(282deg) saturate(.75) brightness(1.02)', 'بيج':'sepia(.55) saturate(.55) brightness(1.08)',
-  'أبيض':'grayscale(.85) brightness(1.28)', 'أسود':'grayscale(.9) brightness(.52)',
-  'بني':'sepia(.75) saturate(.8) brightness(.78)', 'رمادي':'grayscale(.95) brightness(.95)',
-  'كحلي':'hue-rotate(215deg) saturate(.9) brightness(.55)', 'أصفر':'hue-rotate(48deg) saturate(1.1) brightness(1.12)',
-  'برتقالي':'hue-rotate(18deg) saturate(1.15)', 'ذهبي':'sepia(.7) saturate(1.3) brightness(1.05)'
+/* ===== ربط أزرار الألوان بصورة المنتج =====
+   كل منتج له لون أصلي تقريبي لصورته (PRODUCT_BASE)، والفلتر بيتحسب
+   من اللون الأصلي للون المطلوب: تدوير درجة اللون للملون، وتعتيم/تفتيح
+   وسيبيا للمحايد، وتلوين بالسيبيا لو الصورة الأصلية بيضاء/رمادية. */
+const COLOR_TARGET = {
+  'أحمر':{h:0,s:1.15,b:1}, 'وردي':{h:335,s:.7,b:1.16}, 'أزرق':{h:215,s:.95,b:.95},
+  'سماوي':{h:205,s:.55,b:1.2}, 'أخضر':{h:130,s:.78,b:.95}, 'زيتي':{h:75,s:.55,b:.9},
+  'موف':{h:275,s:.62,b:1.05}, 'برتقالي':{h:25,s:1.1,b:1.05}, 'أصفر':{h:48,s:1.05,b:1.12},
+  'بيج':{h:35,s:.45,b:1.1,neutral:1}, 'بني':{h:25,s:.7,b:.82,neutral:1},
+  'ذهبي':{h:42,s:1.1,b:1.05,neutral:1}, 'أسود':{h:0,s:0,b:.48,neutral:1},
+  'أبيض':{h:0,s:0,b:1.3,neutral:1}, 'رمادي':{h:0,s:0,b:.95,neutral:1},
+  'كحلي':{h:222,s:.85,b:.52}
 };
+/* اللون الأصلي التقريبي لصورة كل منتج */
+const PRODUCT_BASE = {
+  1:'أحمر',2:'بيج',3:'سماوي',4:'بيج',5:'أبيض',6:'بني',7:'أبيض',8:'أسود',
+  9:'وردي',10:'أزرق',11:'سماوي',12:'أبيض',13:'أسود',14:'أبيض',15:'بني',16:'بيج',
+  17:'أحمر',18:'أزرق',19:'أسود',20:'أبيض',21:'أصفر',22:'أسود',23:'وردي',24:'أبيض',
+  25:'بيج',26:'وردي',27:'أبيض',28:'ذهبي',29:'بني',30:'أسود',31:'بني',32:'بني',
+  33:'أزرق',34:'وردي',35:'برتقالي',36:'أزرق'
+};
+const NEUTRAL_BASE = {'أبيض':1,'رمادي':1,'أسود':1};
+function defaultColorFor(p){
+  const base = PRODUCT_BASE[p.id];
+  return p.colors.includes(base) ? base : p.colors[0];
+}
+function colorFilterFor(p, color, preserveBg){
+  const base = PRODUCT_BASE[p.id] || p.colors[0];
+  const t = COLOR_TARGET[color];
+  if (!t || color === base) return 'none';
+  const bt = COLOR_TARGET[base] || {h:0};
+  if (t.neutral && preserveBg){
+    /* فلاتر تحافظ على بياض خلفية الصورة فمفيش مستطيل رمادي حوالين الفستان */
+    const dhN = ((t.h - bt.h) % 360 + 360) % 360;
+    if (color === 'أسود') return 'grayscale(.95) contrast(2.1) brightness(1.02)';
+    if (color === 'أبيض') return 'saturate(.12) brightness(1.18) contrast(.94)';
+    if (color === 'رمادي') return 'saturate(.08) contrast(1.25)';
+    if (color === 'بيج') return 'hue-rotate(' + dhN + 'deg) saturate(.45) brightness(1.06)';
+    if (color === 'بني') return 'hue-rotate(' + dhN + 'deg) saturate(.75) contrast(1.35)';
+    if (color === 'ذهبي') return 'hue-rotate(' + dhN + 'deg) saturate(1.2) brightness(1.03)';
+  }
+  if (t.neutral){
+    if (color === 'أسود') return 'grayscale(.92) brightness(.45) contrast(1.08)';
+    if (color === 'أبيض') return 'grayscale(.9) brightness(' + (base === 'أسود' ? '2.6' : '1.35') + ') contrast(.92)';
+    if (color === 'رمادي') return 'grayscale(.95) brightness(' + (base === 'أسود' ? '1.9' : '.95') + ')';
+    if (color === 'بيج') return 'sepia(.5) saturate(.6) brightness(' +
+      (base === 'أسود' ? '2.1' : base === 'بني' ? '1.35' : base === 'أبيض' ? '1.02' : '1.12') + ')';
+    if (color === 'بني') return 'sepia(.75) saturate(.9) brightness(' +
+      (base === 'أسود' ? '1.55' : base === 'أبيض' ? '.72' : base === 'بيج' ? '.82' : '.85') + ')';
+    if (color === 'ذهبي') return 'sepia(.7) saturate(1.6) brightness(' + (base === 'أسود' ? '1.7' : '1.05') + ') contrast(1.05)';
+  }
+  if (NEUTRAL_BASE[base]){
+    /* صورة بيضاء/رمادية/سوداء: تلوين بالسيبيا ثم تدوير للدرجة المطلوبة */
+    const lift = base === 'أسود' ? 'brightness(2.1) ' : '';
+    const sat = Math.round((1.6 + t.s * 1.6) * 10) / 10;
+    return lift + 'sepia(.85) saturate(' + sat + ') hue-rotate(' + (t.h - 35) + 'deg) brightness(' + t.b + ')';
+  }
+  const dh = ((t.h - bt.h) % 360 + 360) % 360;
+  return 'hue-rotate(' + dh + 'deg) saturate(' + t.s + ') brightness(' + (preserveBg ? Math.max(1, t.b) : t.b) + ')';
+}
+/* الضغط على زر لون: الملابس تقفز في تقليب الشماعات،
+   والشوزات والشنط صورة ثابتة لونها يتبدل فوراً بنبضة خفيفة */
+function applyProductColor(color){
+  if (current && current.cat === 'clothes'){ jumpShowcaseColor(color); return; }
+  const img = $('pMediaImg'); if (!img || !current) return;
+  img.style.filter = colorFilterFor(current, color);
+  img.alt = current.name + ' باللون ' + color;
+  const tag = $('pColorTag');
+  if (tag) tag.textContent = 'اللون: ' + color;
+  img.classList.remove('pulse'); void img.offsetWidth; img.classList.add('pulse');
+}
 const HOLD_MS = 5000, FLIP_MS = 1150; /* عرض ~5 ثواني + تقليبة بالجنب */
 let stageGen = 0, stagePaused = false, stageHover = false, stageVisible = true;
 let stageAnims = [], stageObserver = null, stageProduct = null, stageIdx = 0;
@@ -1121,7 +1188,10 @@ function productMediaHTML(p, badge){
   if (p.cat !== 'clothes'){
     /* الشوزات والشنط: صورة ثابتة أنيقة من غير شماعة ولا تقليب */
     return '<div class="p-media">' + badge +
-      '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"></div>';
+      '<span class="color-tag" id="pColorTag" aria-live="polite">اللون: ' + selColor + '</span>' +
+      '<img class="p-img" id="pMediaImg" src="' + p.img + '" alt="' + p.name + ' باللون ' + selColor + '" ' +
+        'style="filter:' + colorFilterFor(p, selColor) + '" ' +
+        'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"></div>';
   }
   const isDress = p.id === 1;
   const src = isDress ? DRESS_STAGE_IMG : p.img;
@@ -1129,7 +1199,7 @@ function productMediaHTML(p, badge){
   const layers = p.colors.map((c, i) =>
     '<div class="flip-layer' + (isDress ? ' is-dress' : '') + '" data-idx="' + i + '">' +
       '<img src="' + src + '" alt="' + p.name + ' باللون ' + c + ' متعلق على شماعة" ' +
-        'style="filter:' + (COLOR_FILTER[c] || 'none') + '" ' +
+        'style="filter:' + colorFilterFor(p, c, true) + '" ' +
         'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
       (isDress ? '<img class="hanger-top" src="' + src + '" alt="" aria-hidden="true">' : '') +
     '</div>').join('');
