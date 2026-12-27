@@ -62,7 +62,7 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
    it flips sideways and disappears, only then the next colour appears */
 /* من غير إطار ولا كارت بيج: المسرح على خلفية الصفحة نفسها بالظبط،
    فالفستان والشماعة والرابطة باينين كأنهم معلقين في الهوا قدامها */
-.p-media.flip-stage{perspective:1400px;perspective-origin:50% 42%;background:var(--bg);box-shadow:none;border-radius:0;touch-action:pan-y}
+.p-media.flip-stage{perspective:1400px;perspective-origin:50% 42%;background:var(--bg);box-shadow:none;border:none;border-radius:0;touch-action:pan-y}
 .flip-stage .rail{position:absolute;top:9%;inset-inline:5%;height:7px;border-radius:99px;background:linear-gradient(180deg,#c8a583,#9a7350);box-shadow:0 3px 8px rgba(90,60,35,.35);z-index:1}
 .flip-stage .rail::before,.flip-stage .rail::after{content:'';position:absolute;top:-16px;width:7px;height:20px;border-radius:99px;background:#9a7350}
 .flip-stage .rail::before{inset-inline-start:6%}
@@ -70,7 +70,21 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 .flip-stage .floor{position:absolute;bottom:5.5%;inset-inline:16%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,35,.28),transparent 70%);z-index:0;will-change:transform,opacity}
 .flip-stack{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;pointer-events:none}
 .flip-layer{background:transparent;box-shadow:none;position:absolute;top:5%;left:50%;height:90%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 12%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
-.flip-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.flip-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:none;border-radius:0;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+/* باقي الملابس (قمصان/بيجامات/أطفال...): صور فوتوغرافية بخلفيات،
+   فحواف الصورة بتذوب في خلفية الصفحة بتدرج إخفاء ناعم من الأربع جهات —
+   مفيش إطار ولا مستطيل ولا كارت حوالين القطعة في أي لحظة من التقليب،
+   والقطعة باينة على خلفية الصفحة نفسها زي الفستان الشفاف */
+.flip-layer:not(.is-dress){top:1%;height:98%;aspect-ratio:3/4;background:transparent;border:none;border-radius:0;box-shadow:none;overflow:visible}
+.flip-layer:not(.is-dress) img{
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 48%,#000 56%,transparent 99%);
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 48%,#000 56%,transparent 99%)}
+@supports ((-webkit-mask-composite:source-in) or (mask-composite:intersect)){
+  .flip-layer:not(.is-dress) img{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 11%,#000 89%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 11%,#000 89%,transparent);
+    mask-composite:intersect}}
 /* صورة الفستان مفرّغة الخلفية أصلاً (شفافة)، فالفستان والشماعة بس
    باينين على خلفية الصفحة من غير إطار ولا مستطيل في أي لحظة.
    ظل خفيف على شكل الفستان نفسه (drop-shadow بيتبع الشفافية) للتثبيت البصري */
