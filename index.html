@@ -58,20 +58,27 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 .hero-media{position:relative;min-height:480px}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* Product page — spinning hanger showcase (clothes) */
-.spin-stage{perspective:1200px;perspective-origin:50% 40%;background:radial-gradient(ellipse 90% 70% at 50% 42%,var(--tint,#fde8e4) 0%,#fdf6ef 68%,#f9ecdf 100%);transition:background .8s ease;touch-action:pan-y}
-.spin-stage .rail{position:absolute;top:9%;inset-inline:5%;height:7px;border-radius:99px;background:linear-gradient(180deg,#c8a583,#9a7350);box-shadow:0 3px 8px rgba(90,60,35,.35);z-index:1}
-.spin-stage .rail::before,.spin-stage .rail::after{content:'';position:absolute;top:-16px;width:7px;height:20px;border-radius:99px;background:#9a7350}
-.spin-stage .rail::before{inset-inline-start:6%}
-.spin-stage .rail::after{inset-inline-end:6%}
-.spin-stage .floor{position:absolute;bottom:5.5%;inset-inline:16%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,35,.28),transparent 70%);z-index:0;will-change:transform,opacity}
-.spin-move{position:absolute;top:5%;left:50%;height:90%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 10%;z-index:2;will-change:transform}
-.spin-move img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 18px 34px rgba(60,38,24,.22);pointer-events:none;user-select:none;-webkit-user-drag:none}
-.spin-move.is-dress img{object-fit:contain;mix-blend-mode:multiply;border-radius:0;box-shadow:none}
-.spin-move img.hanger-top{clip-path:polygon(47% 10%,54% 10%,55% 16.5%,72% 23.5%,74.5% 26.5%,67% 26.5%,58% 20.5%,42% 20.5%,33% 26.5%,25.5% 26.5%,28% 23.5%,45% 16.5%)}
-.spin-stage .color-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:4;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
-.spin-stage .pause-btn{position:absolute;bottom:16px;inset-inline-end:16px;z-index:4;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-size:15px;display:grid;place-items:center;color:var(--ink)}
-.spin-stage .badge{z-index:4}
+/* Product page — hanger-flip showcase (clothes): colour layers stacked on a rail,
+   front one flips sideways like turning hangers, the next advances from behind */
+.flip-stage{perspective:1400px;perspective-origin:50% 42%;background:radial-gradient(ellipse 90% 70% at 50% 42%,var(--tint,#fde8e4) 0%,#fdf6ef 68%,#f9ecdf 100%);transition:background .8s ease;touch-action:pan-y}
+.flip-stage .rail{position:absolute;top:9%;inset-inline:5%;height:7px;border-radius:99px;background:linear-gradient(180deg,#c8a583,#9a7350);box-shadow:0 3px 8px rgba(90,60,35,.35);z-index:1}
+.flip-stage .rail::before,.flip-stage .rail::after{content:'';position:absolute;top:-16px;width:7px;height:20px;border-radius:99px;background:#9a7350}
+.flip-stage .rail::before{inset-inline-start:6%}
+.flip-stage .rail::after{inset-inline-end:6%}
+.flip-stage .floor{position:absolute;bottom:5.5%;inset-inline:16%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,35,.28),transparent 70%);z-index:0;will-change:transform,opacity}
+.flip-stack{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;pointer-events:none}
+.flip-layer{position:absolute;top:5%;left:50%;height:90%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 12%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.flip-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 18px 34px rgba(60,38,24,.22);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.flip-layer.is-dress{background:linear-gradient(180deg,#fffaf3,#f8ecdd);border-radius:18px;box-shadow:0 18px 34px rgba(60,38,24,.18);overflow:hidden}
+.flip-layer.is-dress img{object-fit:contain;mix-blend-mode:multiply;border-radius:0;box-shadow:none}
+.flip-layer img.hanger-top{clip-path:polygon(47% 10%,54% 10%,55% 16.5%,72% 23.5%,74.5% 26.5%,67% 26.5%,58% 20.5%,42% 20.5%,33% 26.5%,25.5% 26.5%,28% 23.5%,45% 16.5%)}
+.flip-layer:not(.is-dress)::before{content:'';position:absolute;left:50%;top:-20px;width:3px;height:24px;border-radius:99px;background:#8a6a4d;transform:translateX(-50%);z-index:-1}
+.flip-layer:not(.is-dress)::after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(105deg,rgba(70,45,30,.28),transparent 55%);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.flip-layer.is-behind:not(.is-dress)::after{opacity:.55}
+.flip-layer.is-back:not(.is-dress)::after{opacity:.9}
+.flip-stage .color-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:6;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
+.flip-stage .pause-btn{position:absolute;bottom:16px;inset-inline-end:16px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-size:15px;display:grid;place-items:center;color:var(--ink)}
+.flip-stage .badge{z-index:6}
 
 /* Category tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 6px}
@@ -1085,9 +1092,10 @@ if (window.matchMedia('(max-width:760px)').matches){
 buildSidebar();
 drawCart();
 
-/* ===== Product-page spinning hanger showcase (clothes only) =====
-   المنتج ثابت في النص على شماعة: يقف وشّه للكاميرا ~5 ثواني، يلف لفة كاملة
-   360° حوالين محور رأسي، ولونه يتبدل في نص اللفة وهو ضهره للكاميرا. */
+/* ===== Product-page hanger-flip showcase (clothes only) =====
+   تقليب شماعات على رابطة: طبقات ألوان متراكبة ورا بعض، اللي قدام معروض
+   ~5 ثواني، وبعدين يتقلب بالجنب بالورب حوالين حافته فيبان أخوه اللي وراه
+   ويتقدم قدامك. اتجاه التقليب بيتناوب يمين وشمال. */
 const DRESS_STAGE_IMG = 'https://paradigme.fr/cdn/shop/files/PARAD18242_4c215d48-e707-48cb-9837-9b195ea78b4b.jpg?v=1742685469&width=1080';
 /* فلاتر تقريبية لكل لون (demo) */
 const COLOR_FILTER = {
@@ -1105,42 +1113,84 @@ const COLOR_TINT = {
   'زيتي':'#eef0e2','موف':'#f0e7fa','بيج':'#f7ecdc','أبيض':'#f4f1ec','أسود':'#e9e4df',
   'بني':'#f3e7da','رمادي':'#eceae8','كحلي':'#e2e7f2','أصفر':'#fdf3d7','برتقالي':'#fdeadd','ذهبي':'#faf0d8'
 };
-const HOLD_MS = 5000, SPIN_MS = 1800; /* وقوف 5 ثواني + لفة كاملة، اللون يتبدل عند 180° */
+const HOLD_MS = 5000, FLIP_MS = 1150; /* عرض ~5 ثواني + تقليبة بالجنب */
 let stageGen = 0, stagePaused = false, stageHover = false, stageVisible = true;
 let stageAnims = [], stageObserver = null, stageProduct = null, stageIdx = 0;
 const reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function productMediaHTML(p, badge){
   if (p.cat !== 'clothes'){
-    /* الشوزات والشنط: صورة ثابتة أنيقة من غير شماعة ولا لف */
+    /* الشوزات والشنط: صورة ثابتة أنيقة من غير شماعة ولا تقليب */
     return '<div class="p-media">' + badge +
       '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"></div>';
   }
   const isDress = p.id === 1;
   const src = isDress ? DRESS_STAGE_IMG : p.img;
-  return '<div class="p-media spin-stage" id="spinStage" aria-label="عرض ' + p.name + ' بألوانه وهو بيلف على الشماعة">' +
+  /* طبقة لكل لون، متراكبين ورا بعض على الرابطة */
+  const layers = p.colors.map((c, i) =>
+    '<div class="flip-layer' + (isDress ? ' is-dress' : '') + '" data-idx="' + i + '">' +
+      '<img src="' + src + '" alt="' + p.name + ' باللون ' + c + ' متعلق على شماعة" ' +
+        'style="filter:' + (COLOR_FILTER[c] || 'none') + '" ' +
+        'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
+      (isDress ? '<img class="hanger-top" src="' + src + '" alt="" aria-hidden="true">' : '') +
+    '</div>').join('');
+  return '<div class="p-media flip-stage" id="flipStage" aria-label="عرض ' + p.name + ' بألوانه على شماعات بتتقلب">' +
     '<div class="rail"></div><div class="floor"></div>' + badge +
     '<span class="color-tag" id="stageColorTag" aria-live="polite">اللون: ' + selColor + '</span>' +
-    '<div class="spin-move' + (isDress ? ' is-dress' : '') + '" id="spinMove">' +
-      '<img id="spinImg" src="' + src + '" alt="' + p.name + ' متعلق على شماعة" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
-      (isDress ? '<img class="hanger-top" src="' + src + '" alt="" aria-hidden="true">' : '') +
-    '</div>' +
+    '<div class="flip-stack" id="flipStack">' + layers + '</div>' +
     '<button class="pause-btn" id="stagePause" aria-label="إيقاف حركة العرض" title="إيقاف / تشغيل">⏸</button>' +
   '</div>';
+}
+function stageLayers(){
+  return Array.from(document.querySelectorAll('#flipStack .flip-layer'));
+}
+/* أوضاع الطبقات: قدام / وراه على طول / ورا خالص.
+   flipSide = ناحية تقليب اللي قدام (-1 شمال، +1 يمين)،
+   فالأخ اللي وراه بيبص من الناحية العكسية عشان يتقدم منها. */
+function poseFront(){
+  return {transform:'translateX(-50%) translateY(0) scale(1) rotateY(0deg) rotate(0deg)', opacity:1};
+}
+function poseBehind(flipSide){
+  const inSide = -flipSide; /* الأخ جاي من الناحية دي */
+  return {
+    transform:'translateX(calc(-50% + ' + (inSide * 36) + 'px)) translateY(12px) scale(.9) ' +
+      'rotateY(' + (-inSide * 15) + 'deg) rotate(' + (inSide * 1.8) + 'deg)',
+    opacity:.78
+  };
+}
+function poseBack(flipSide){
+  return {
+    transform:'translateX(calc(-50% + ' + (flipSide * 30) + 'px)) translateY(20px) scale(.82) ' +
+      'rotateY(' + (flipSide * 11) + 'deg) rotate(' + (-flipSide * 1.4) + 'deg)',
+    opacity:.5
+  };
+}
+function layoutStack(frontIdx, flipSide){
+  const layers = stageLayers(), n = layers.length;
+  layers.forEach((el, i) => {
+    const d = ((i - frontIdx) % n + n) % n; /* 0 قدام، 1 وراه، 2 ورا خالص */
+    const pose = d === 0 ? poseFront() : d === 1 ? poseBehind(flipSide) : poseBack(flipSide);
+    el.style.transformOrigin = '50% 12%';
+    el.style.transform = pose.transform;
+    el.style.opacity = d > 2 ? 0 : pose.opacity;
+    el.style.zIndex = n - d;
+    el.classList.toggle('is-behind', d === 1);
+    el.classList.toggle('is-back', d >= 2);
+    el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+  });
 }
 function setStageColor(idx, syncSelection){
   const p = stageProduct; if (!p) return;
   stageIdx = ((idx % p.colors.length) + p.colors.length) % p.colors.length;
   const name = p.colors[stageIdx];
-  const img = $('spinImg'), stage = $('spinStage');
-  if (img) img.style.filter = COLOR_FILTER[name] || 'none';
+  const stage = $('flipStage');
   if (stage) stage.style.setProperty('--tint', COLOR_TINT[name] || '#fde8e4');
   const tag = $('stageColorTag');
   if (tag) tag.textContent = 'اللون: ' + name;
   if (syncSelection && selColor !== name){ selColor = name; drawOptions(); }
 }
-function stageAnim(el, frames, dur, easing){
-  const a = el.animate(frames, {duration:dur, easing:easing, fill:'forwards'});
+function stageAnim(el, frames, dur, easing, delay){
+  const a = el.animate(frames, {duration:dur, delay:delay || 0, easing:easing, fill:'forwards'});
   stageAnims.push(a);
   if (stagePaused || stageHover) a.pause();
   return a.finished.catch(()=>{}).finally(()=>{ stageAnims = stageAnims.filter(x=>x!==a); });
@@ -1159,49 +1209,74 @@ function holdWait(ms, gen){
 }
 async function runShowcase(startIdx){
   const gen = ++stageGen;
-  const move = $('spinMove');
-  if (!move || !stageProduct) return;
-  const floor = document.querySelector('#spinStage .floor');
+  if (!$('flipStack') || !stageProduct) return;
+  const floor = document.querySelector('#flipStage .floor');
   stageAnims.forEach(a=>a.cancel()); stageAnims = [];
-  let idx = startIdx || 0;
-  const T = deg => 'translateX(-50%) rotateY(' + deg + 'deg)';
+  const n = stageProduct.colors.length;
+  let idx = ((startIdx || 0) % n + n) % n;
+  let flipSide = -1; /* أول تقليبة ناحية الشمال، والأخ يتقدم من اليمين */
   while (gen === stageGen){
+    layoutStack(idx, flipSide);
     setStageColor(idx, true);
-    move.style.transform = T(0);
-    /* وقوف وشّه للكاميرا ~5 ثواني مع تمايل هادي للشماعة */
-    const sway = move.animate([
-      {transform:T(-3.5) + ' rotate(-.6deg)'},
-      {transform:T(3.5) + ' rotate(.6deg)'}
+    const layers = stageLayers();
+    const front = layers[idx];
+    /* عرض اللي قدام ~5 ثواني مع ميلان خفيف يمين وشمال كأنها بتتفرج عليه */
+    const sway = front.animate([
+      {transform:'translateX(-50%) translateY(0) scale(1) rotateY(-4deg) rotate(-.7deg)'},
+      {transform:'translateX(-50%) translateY(0) scale(1) rotateY(4deg) rotate(.7deg)'}
     ], {duration:2600, direction:'alternate', iterations:Infinity, easing:'ease-in-out'});
     stageAnims.push(sway);
     if (stagePaused || stageHover) sway.pause();
     const held = await holdWait(HOLD_MS, gen);
     sway.cancel(); stageAnims = stageAnims.filter(x=>x!==sway);
     if (!held || gen !== stageGen) return;
-    /* لفة كاملة: 0->180، تبديل اللون والضهر للكاميرا، 180->360 */
-    const next = (idx + 1) % stageProduct.colors.length;
+    if (n < 2) continue; /* لون واحد: عرض وتمايل بس */
+    const next = (idx + 1) % n;
+    const brother = layers[next];
+    const third = n > 2 ? layers[(idx + 2) % n] : null;
+    const side = flipSide;
+    /* اللي قدام يتقلب بالجنب بالورب حوالين حافته الرأسية زي صفحة/شماعة بتتزاح */
+    front.style.transformOrigin = side > 0 ? '100% 50%' : '0% 50%';
+    front.style.zIndex = n + 1;
+    const flipOut = stageAnim(front, [
+      {...poseFront()},
+      {transform:'translateX(' + (side > 0 ? -36 : -64) + '%) translateY(3px) scale(.96) ' +
+        'rotateY(' + (side * 62) + 'deg) rotate(' + (side * 2.2) + 'deg)', opacity:.9, offset:.45},
+      {transform:'translateX(' + (side > 0 ? -14 : -86) + '%) translateY(6px) scale(.93) ' +
+        'rotateY(' + (side * 108) + 'deg) rotate(' + (side * 3.6) + 'deg)', opacity:0}
+    ], FLIP_MS, 'cubic-bezier(.45,.05,.35,1)');
+    /* الأخ اللي وراه يتقدم لقدام في النص ويكبر لحد ما يبقى هو المعروض */
+    brother.style.zIndex = n;
+    const advance = stageAnim(brother, [
+      {...poseBehind(side)},
+      {transform:'translateX(calc(-50% + ' + (-side * 12) + 'px)) translateY(4px) scale(.97) ' +
+        'rotateY(' + (side * 5) + 'deg) rotate(' + (-side * .6) + 'deg)', opacity:.96, offset:.6},
+      {transform:'translateX(-50%) translateY(0) scale(1.015) rotateY(' + (-side * 2) + 'deg) rotate(0deg)', opacity:1, offset:.85},
+      {...poseFront()}
+    ], FLIP_MS, 'cubic-bezier(.3,.7,.3,1)', 110);
+    /* اللي ورا خالص يقرب خطوة ويبقى هو الأخ اللي جاي */
+    const thirdMove = third ? stageAnim(third, [
+      {...poseBack(side)},
+      {...poseBehind(-side)}
+    ], FLIP_MS, 'ease-in-out', 160) : Promise.resolve();
     if (floor) stageAnim(floor, [
       {transform:'scaleX(1)', opacity:1},
-      {transform:'scaleX(.5)', opacity:.65, offset:.25},
-      {transform:'scaleX(.92)', opacity:.9, offset:.5},
-      {transform:'scaleX(.5)', opacity:.65, offset:.75},
+      {transform:'scaleX(.72) translateX(' + (side * 14) + 'px)', opacity:.7, offset:.45},
       {transform:'scaleX(1)', opacity:1}
-    ], SPIN_MS, 'ease-in-out');
-    await stageAnim(move, [
-      {transform:T(0) + ' rotate(0deg)'},
-      {transform:T(90) + ' rotate(1.1deg)', offset:.5},
-      {transform:T(180) + ' rotate(0deg)'}
-    ], SPIN_MS/2, 'cubic-bezier(.45,.05,.75,.6)');
+    ], FLIP_MS, 'ease-in-out');
+    /* لما الأخ يتقدم ويبقى هو اللي قدام، اللون المعروض يبقى لونه */
+    await stageAnim(floor || brother, [{opacity:1},{opacity:1}], Math.round(FLIP_MS * .45), 'linear');
     if (gen !== stageGen) return;
     idx = next;
-    setStageColor(idx, true); /* اللون يتبدل في نص اللفة */
-    await stageAnim(move, [
-      {transform:T(180) + ' rotate(0deg)'},
-      {transform:T(270) + ' rotate(-1.1deg)', offset:.5},
-      {transform:T(360) + ' rotate(0deg)'}
-    ], SPIN_MS/2, 'cubic-bezier(.25,.4,.3,1)');
+    setStageColor(idx, true);
+    await Promise.all([flipOut, advance, thirdMove]);
     if (gen !== stageGen) return;
-    move.style.transform = T(0);
+    stageAnims.forEach(a=>a.cancel()); stageAnims = [];
+    flipSide = -side; /* التقليبة الجاية ناحية العكس */
+    layoutStack(idx, flipSide);
+    /* اللي اتقلب يرجع يبان بهدوء في آخر الطابور ورا */
+    const oldFront = layers[(idx - 1 + n) % n];
+    if (n > 2) stageAnim(oldFront, [{opacity:0}, {opacity:poseBack(flipSide).opacity}], 550, 'ease-out');
   }
 }
 function updatePauseBtn(){
@@ -1214,9 +1289,10 @@ function initProductShowcase(p){
   if (p.cat !== 'clothes') return;
   stageProduct = p;
   stagePaused = false; stageHover = false; stageVisible = true;
-  const stage = $('spinStage'), move = $('spinMove');
-  if (!stage || !move) return;
+  const stage = $('flipStage');
+  if (!stage || !$('flipStack')) return;
   const startIdx = Math.max(0, p.colors.indexOf(selColor));
+  layoutStack(startIdx, -1);
   setStageColor(startIdx, false);
   stage.addEventListener('pointerenter', ()=>{ stageHover = true; stageAnims.forEach(a=>a.pause()); });
   stage.addEventListener('pointerleave', ()=>{ stageHover = false; if (!stagePaused) stageAnims.forEach(a=>a.play()); });
@@ -1234,17 +1310,16 @@ function initProductShowcase(p){
     stageObserver.observe(stage);
   }
   if (reducedMotion()){
-    move.style.transform = 'translateX(-50%)';
     $('stagePause').style.display = 'none';
-    return; /* عرض ثابت، واختيار اللون يبدل الفلتر يدوياً */
+    return; /* عرض ثابت، واختيار اللون يبدل الطبقة اللي قدام يدوياً */
   }
   runShowcase(startIdx);
 }
 function jumpShowcaseColor(colorName){
-  if (!stageProduct || !$('spinStage')) return;
+  if (!stageProduct || !$('flipStage')) return;
   const idx = stageProduct.colors.indexOf(colorName);
   if (idx < 0) return;
-  if (reducedMotion()){ setStageColor(idx, false); return; }
+  if (reducedMotion()){ layoutStack(idx, -1); setStageColor(idx, false); return; }
   /* يقفز للون المختار ويقف عنده لحد ما المستخدم يشغّل تاني */
   stagePaused = true;
   updatePauseBtn();
@@ -1256,6 +1331,7 @@ function stopProductShowcase(){
   if (stageObserver){ stageObserver.disconnect(); stageObserver = null; }
   stageProduct = null; stageHover = false; stagePaused = false;
 }
+
 
 route();
 </script>
