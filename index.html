@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ستايل هاوس — ملابس وشوزات وشنط</title>
+<meta name="description" content="متجر أزياء للملابس والشوزات والشنط للحريمي والرجالي والأطفال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --surface:#fff; --ink:#211a17; --muted:#7a6f68; --line:#eadfd4;
+  --accent:#b5533c; --accent-dark:#93402d; --olive:#6b7c5e; --gold:#c99a3c;
+  --radius:20px; --shadow:0 14px 36px rgba(60,38,24,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(250,247,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{background:var(--ink);color:#f7ead9;text-align:center;font-size:13px;font-weight:700;padding:7px 12px}
+.topbar b{color:#f0c987}
+.hrow{display:flex;align-items:center;gap:14px;padding:13px 0}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.logo span{color:var(--accent)}
+.logo small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:3px;margin-top:-6px}
+.hsearch{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;transition:border-color .2s}
+.hsearch:focus-within{border-color:var(--accent)}
+.hsearch input{flex:1;border:none;outline:none;background:none;font-size:15px;color:var(--ink)}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-size:20px;transition:.2s;flex-shrink:0}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.cart-count{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+nav.main-nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+nav.main-nav::-webkit-scrollbar{display:none}
+nav.main-nav button{white-space:nowrap;font-weight:800;font-size:15px;padding:7px 16px;border-radius:999px;color:var(--muted);transition:.2s}
+nav.main-nav button:hover{color:var(--ink)}
+nav.main-nav button.active{background:var(--ink);color:#fff}
+
+/* Hero */
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:22px auto 8px;min-height:440px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,14,10,.78) 0%,rgba(24,14,10,.28) 52%,transparent 78%)}
+.hero-content{position:relative;z-index:2;color:#fff;padding:34px 30px;max-width:640px}
+.hero .kicker{display:inline-block;background:var(--accent);font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,6vw,54px);font-weight:900;line-height:1.2}
+.hero p{font-size:clamp(15px,2.4vw,19px);opacity:.94;margin:10px 0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;padding:13px 30px;border-radius:999px;transition:.2s;box-shadow:0 10px 24px rgba(181,83,60,.4)}
+.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.65);box-shadow:none;margin-inline-start:8px}
+.btn.ghost:hover{background:rgba(255,255,255,.3)}
+
+/* Category tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 6px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;text-align:start;padding:0;box-shadow:0 8px 22px rgba(60,38,24,.12)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,14,10,.72),transparent 62%)}
+.tile span{position:absolute;z-index:2;bottom:14px;inset-inline-start:16px;color:#fff;font-size:22px;font-weight:900}
+.tile small{position:absolute;z-index:2;bottom:44px;inset-inline-start:16px;color:#f3dfc8;font-size:13px;font-weight:700}
+
+/* Filters */
+section.shop{padding:30px 0 10px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:clamp(24px,4vw,34px);font-weight:900}
+.sec-head p{color:var(--muted);font-weight:600}
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:13px;margin-bottom:22px}
+.frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frow .flabel{font-weight:900;font-size:14px;color:var(--muted);min-width:74px}
+.chip{font-weight:800;font-size:14.5px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);transition:.18s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.frow select{margin-inline-start:auto;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;color:var(--ink);outline:none}
+.results-line{font-weight:700;color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.results-line b{color:var(--accent)}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;animation:rise .5s ease both}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card-media{position:relative;aspect-ratio:3/3.6;overflow:hidden;background:#f1e8dd}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;z-index:3;font-size:12.5px;font-weight:900;color:#fff;padding:3px 12px;border-radius:999px}
+.badge.sale{background:var(--accent)}
+.badge.new{background:var(--olive)}
+.heart{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:18px;color:#b9a89a;transition:.2s}
+.heart.on{color:var(--accent)}
+.quick-add{position:absolute;bottom:12px;inset-inline:12px;z-index:3;background:rgba(33,26,23,.92);color:#fff;font-weight:800;font-size:15px;padding:11px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.25s}
+.card:hover .quick-add,.quick-add:focus-visible{opacity:1;transform:none}
+@media(hover:none){.quick-add{opacity:1;transform:none}}
+.card-body{padding:14px 16px 16px}
+.card-cat{font-size:12.5px;font-weight:800;color:var(--olive)}
+.card-name{font-size:17.5px;font-weight:800;line-height:1.45;margin:2px 0 4px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.stars span{color:var(--muted);letter-spacing:0;font-weight:700}
+.price-row{display:flex;align-items:baseline;gap:9px;margin-top:6px}
+.price{font-size:20px;font-weight:900;color:var(--accent)}
+.price small{font-size:13px}
+.old-price{color:var(--muted);text-decoration:line-through;font-weight:700;font-size:15px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);font-weight:700;font-size:17px;background:#fff;border:1.5px dashed var(--line);border-radius:var(--radius)}
+
+/* Features + footer */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:44px auto}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.feature .fic{font-size:34px}
+.feature h3{font-weight:900;margin:8px 0 4px}
+.feature p{color:var(--muted);font-size:14.5px;font-weight:600}
+footer{background:var(--ink);color:#e9dccb;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;padding:42px 0 26px}
+footer h4{color:#fff;font-weight:900;margin-bottom:10px}
+footer li{list-style:none;margin:6px 0;font-weight:600;font-size:15px}
+footer button{color:#e9dccb;font-weight:600;font-size:15px;padding:0}
+footer button:hover{color:#f0c987}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding:16px 0;text-align:center;font-size:14px;color:#c9b8a4}
+
+/* Modal */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(26,17,13,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:26px;max-width:920px;width:100%;max-height:92dvh;overflow:auto;position:relative;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;inset-inline-end:14px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);font-size:19px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr}
+.modal-media{min-height:420px;background:#f1e8dd}
+.modal-media img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:30px 28px}
+.modal-body .card-cat{font-size:13.5px}
+.modal-body h2{font-size:28px;font-weight:900;line-height:1.35;margin:4px 0 6px}
+.modal-body .desc{color:#5d5149;font-weight:600;margin:12px 0}
+.opt-label{font-weight:900;margin:18px 0 9px;font-size:15px}
+.opt-row{display:flex;gap:8px;flex-wrap:wrap}
+.size-btn{min-width:52px;padding:9px 14px;border:1.5px solid var(--line);border-radius:13px;font-weight:800;background:var(--bg);transition:.18s}
+.size-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.color-btn{display:flex;align-items:center;gap:7px;padding:7px 14px 7px 9px;border:1.5px solid var(--line);border-radius:999px;font-weight:800;background:var(--bg);transition:.18s}
+.color-btn.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(181,83,60,.25)}
+.swatch{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.14)}
+.qty-row{display:flex;align-items:center;gap:16px;margin:22px 0}
+.qty{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:4px;background:var(--bg)}
+.qty button{width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;background:#fff}
+.qty b{min-width:34px;text-align:center;font-size:17px}
+.modal .btn{width:100%;justify-content:center;font-size:17px;padding:15px}
+.meta-list{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;font-size:14.5px;font-weight:600;color:#5d5149}
+.meta-list b{color:var(--ink)}
+
+/* Cart drawer */
+.drawer-wrap{position:fixed;inset:0;z-index:95;display:none}
+.drawer-wrap.open{display:block}
+.drawer-bg{position:absolute;inset:0;background:rgba(26,17,13,.55)}
+.drawer{position:absolute;top:0;inset-inline-end:0;height:100dvh;width:min(420px,94vw);background:#fff;display:flex;flex-direction:column;animation:slide .3s ease;box-shadow:-16px 0 44px rgba(0,0,0,.2)}
+@keyframes slide{from{transform:translateX(-40px);opacity:.4}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:21px;font-weight:900}
+.drawer-items{flex:1;overflow:auto;padding:16px 22px;display:grid;gap:14px;align-content:start}
+.cart-item{display:flex;gap:12px;border:1px solid var(--line);border-radius:16px;padding:10px}
+.cart-item img{width:72px;height:88px;object-fit:cover;border-radius:11px}
+.cart-item h4{font-size:15.5px;font-weight:800;line-height:1.4}
+.cart-item .ci-meta{font-size:13px;color:var(--muted);font-weight:700}
+.cart-item .ci-price{font-weight:900;color:var(--accent)}
+.ci-controls{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ci-controls button{width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:900}
+.ci-remove{margin-inline-start:auto;color:#b3261e;font-size:13.5px;font-weight:800;width:auto!important;height:auto!important;border:none!important;background:none!important}
+.cart-empty{text-align:center;color:var(--muted);font-weight:700;padding:50px 10px;font-size:16px}
+.drawer-foot{border-top:1px solid var(--line);padding:18px 22px 24px;display:grid;gap:8px}
+.total-row{display:flex;justify-content:space-between;font-weight:800;font-size:16px}
+.total-row.grand{font-size:20px;font-weight:900}
+.total-row.grand span:last-child{color:var(--accent)}
+.drawer-foot .btn{width:100%;justify-content:center;margin-top:8px}
+.demo-note{text-align:center;font-size:13px;color:var(--muted);font-weight:700}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);z-index:120;background:var(--ink);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .35s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:760px){
+  .hsearch{display:none}
+  .hsearch.mobile{display:flex;flex-basis:100%;order:3}
+  .hrow{flex-wrap:wrap}
+  .hero{min-height:380px}
+  .hero-content{padding:26px 20px}
+  .tiles{grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .tile span{font-size:16px;bottom:10px;inset-inline-start:11px}
+  .tile small{display:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+  .card-body{padding:11px 12px 13px}
+  .card-name{font-size:15px}
+  .price{font-size:17px}
+  .quick-add{font-size:13.5px;padding:9px}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-media{min-height:300px;max-height:46dvh}
+  .modal-body{padding:22px 20px 28px}
+  .frow .flabel{min-width:100%}
+  .frow select{margin-inline-start:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">شحن مجاني للطلبات فوق <b>١٥٠٠ جنيه</b> — والدفع عند الاستلام متاح</div>
+  <div class="wrap">
+    <div class="hrow">
+      <a class="logo" href="#">ستايل <span>هاوس</span><small>STYLE HOUSE</small></a>
+      <label class="hsearch">🔍<input id="searchInput" type="search" placeholder="دوّر على فستان، سنيكرز، شنطة..."></label>
+      <button class="icon-btn" id="favBtn" title="المفضلة" aria-label="المفضلة">♡</button>
+      <button class="icon-btn" id="cartBtn" title="السلة" aria-label="فتح السلة">🛍️<span class="cart-count" id="cartCount">0</span></button>
+      <label class="hsearch mobile" style="display:none">🔍<input id="searchInputM" type="search" placeholder="دوّر على منتج..."></label>
+    </div>
+    <nav class="main-nav" id="mainNav"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80" alt="تشكيلة أزياء جديدة">
+    <div class="hero-content">
+      <span class="kicker">تشكيلة الموسم الجديد وصلت ✨</span>
+      <h1>لبسك اللي يشبهك،<br>من أول نظرة</h1>
+      <p>ملابس وشوزات وشنط للحريمي والرجالي والأطفال — قطع مختارة بعناية وأسعار واضحة من غير مفاجآت.</p>
+      <button class="btn" data-goto="clothes">تسوّق الملابس</button>
+      <button class="btn ghost" data-goto="all">شوف كل المنتجات</button>
+    </div>
+  </section>
+
+  <section class="tiles" aria-label="الأقسام الرئيسية">
+    <button class="tile" data-goto="clothes">
+      <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=800&q=80" alt="ملابس">
+      <small>خروج وبيت</small><span>الملابس 👗</span>
+    </button>
+    <button class="tile" data-goto="shoes">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="شوزات">
+      <small>سنيكرز وكلاسيك</small><span>الشوزات 👟</span>
+    </button>
+    <button class="tile" data-goto="bags">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" alt="شنط">
+      <small>يد وظهر وكروس</small><span>الشنط 👜</span>
+    </button>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="sec-head">
+      <div>
+        <h2 id="shopTitle">كل المنتجات</h2>
+        <p>اختار القسم، ودوّر وفرز على مزاجك</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="frow" id="catRow"><span class="flabel">القسم</span></div>
+      <div class="frow" id="audRow"><span class="flabel">لمن؟</span></div>
+      <div class="frow" id="subRow" hidden><span class="flabel">النوع</span></div>
+      <div class="frow">
+        <span class="flabel">الترتيب</span>
+        <select id="sortSelect" aria-label="ترتيب المنتجات">
+          <option value="featured">الأبرز أولاً</option>
+          <option value="price-asc">السعر: من الأقل</option>
+          <option value="price-desc">السعر: من الأعلى</option>
+          <option value="discount">أكبر خصم</option>
+          <option value="rating">الأعلى تقييماً</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="results-line" id="resultsLine"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="features">
+    <div class="feature"><div class="fic">🚚</div><h3>شحن سريع</h3><p>توصيل لباب البيت، ومجاني للطلبات فوق ١٥٠٠ جنيه.</p></div>
+    <div class="feature"><div class="fic">↩️</div><h3>استبدال سهل</h3><p>المقاس مش مظبوط؟ الاستبدال خلال ١٤ يوم من الاستلام.</p></div>
+    <div class="feature"><div class="fic">💵</div><h3>الدفع عند الاستلام</h3><p>ادفع كاش أو بالكارت لما طلبك يوصلك ويعجبك.</p></div>
+    <div class="feature"><div class="fic">🧵</div><h3>خامات مضمونة</h3><p>كل قطعة مفحوصة قبل الشحن، وتفاصيل خامتها مكتوبة.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>ستايل هاوس</h4>
+        <p style="font-weight:600;font-size:15px">متجر أزياء للعيلة كلها: ملابس وشوزات وشنط للحريمي والرجالي والأطفال.</p>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <ul>
+          <li><button data-goto="clothes">الملابس</button></li>
+          <li><button data-goto="shoes">الشوزات</button></li>
+          <li><button data-goto="bags">الشنط</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تسوّق حسب</h4>
+        <ul>
+          <li><button data-aud="women">حريمي</button></li>
+          <li><button data-aud="men">رجالي</button></li>
+          <li><button data-aud="kids">أطفال</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>مساعدة</h4>
+        <ul>
+          <li>الشحن والتوصيل</li>
+          <li>الاستبدال والاسترجاع</li>
+          <li>جدول المقاسات</li>
+          <li>تواصل معانا</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© ٢٠٢٦ ستايل هاوس — كل الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<!-- Product details modal -->
+<div class="overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+    <div class="modal-grid">
+      <div class="modal-media"><img id="mImg" src="" alt=""></div>
+      <div class="modal-body">
+        <p class="card-cat" id="mCat"></p>
+        <h2 id="mName"></h2>
+        <p class="stars" id="mStars"></p>
+        <div class="price-row"><span class="price" id="mPrice"></span><span class="old-price" id="mOld"></span></div>
+        <p class="desc" id="mDesc"></p>
+        <p class="opt-label">المقاس</p>
+        <div class="opt-row" id="mSizes"></div>
+        <p class="opt-label">اللون</p>
+        <div class="opt-row" id="mColors"></div>
+        <div class="qty-row">
+          <span class="opt-label" style="margin:0">الكمية</span>
+          <div class="qty">
+            <button id="qtyMinus" aria-label="تقليل الكمية">−</button>
+            <b id="qtyVal">1</b>
+            <button id="qtyPlus" aria-label="زيادة الكمية">+</button>
+          </div>
+        </div>
+        <button class="btn" id="mAdd">🛍️ أضف للسلة</button>
+        <div class="meta-list">
+          <p><b>الخامة:</b> <span id="mMaterial"></span></p>
+          <p><b>التفاصيل:</b> <span id="mDetails"></span></p>
+          <p><b>الشحن:</b> من ٢ لـ٤ أيام عمل — الدفع عند الاستلام</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer-wrap" id="drawerWrap">
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" aria-label="سلة التسوق">
+    <div class="drawer-head">
+      <h3>سلة التسوق 🛍️</h3>
+      <button class="icon-btn" id="drawerClose" aria-label="إغلاق السلة">✕</button>
+    </div>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>المجموع الفرعي</span><span id="subTotal">0 جنيه</span></div>
+      <div class="total-row"><span>الشحن</span><span id="shipCost">—</span></div>
+      <div class="total-row grand"><span>الإجمالي</span><span id="grandTotal">0 جنيه</span></div>
+      <button class="btn" id="checkoutBtn">إتمام الطلب</button>
+      <p class="demo-note">نسخة تجريبية للعرض — إتمام الطلب الفعلي هيتفعّل عند الإطلاق.</p>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== بيانات المتجر (قابلة للتعديل) ===================== */
+const CATS = { clothes:'ملابس', shoes:'شوزات', bags:'شنط' };
+const AUDS = { women:'حريمي', men:'رجالي', kids:'أطفال' };
+const SUBS = { outing:'خروج', home:'بيت' };
+const COLOR_HEX = {
+  'أسود':'#26221f','أبيض':'#f5f1ea','بيج':'#d9c3a5','بني':'#8a5a3b','أحمر':'#b23a30',
+  'وردي':'#e8a7b8','أزرق':'#3d5a80','سماوي':'#9fc5e8','أخضر':'#5f7a52','زيتي':'#6b7250',
+  'رمادي':'#9a958f','كحلي':'#26324d','أصفر':'#e9c46a','برتقالي':'#e07a3f','موف':'#9b7ebd','ذهبي':'#c99a3c'
+};
+const U = id => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=800&q=80';
+const FALLBACK = U('1441984904996-e0b6ba687e04');
+
+/* كل منتج: cat = clothes|shoes|bags ، aud = women|men|kids ،
+   sub للملابس فقط = outing|home ، oldPrice اختياري للخصم */
+const PRODUCTS = [
+  /* ===== ملابس حريمي ===== */
+  {id:1, cat:'clothes', aud:'women', sub:'outing', name:'فستان ميدي انسيابي', price:899, oldPrice:1199, badge:'sale', rating:4.8, reviews:132,
+   img:U('1595777457583-95e059d581b8'), sizes:['S','M','L','XL'], colors:['وردي','بيج','أسود'],
+   desc:'فستان ميدي بقصّة انسيابية وحزام وسط يبرز القوام، مناسب للخروجات والمناسبات النهارية.',
+   material:'فيسكوز ناعم ببطانة خفيفة', details:'طول ميدي، أكمام قصيرة، غسيل بارد على اليد.'},
+  {id:2, cat:'clothes', aud:'women', sub:'outing', name:'بلوزة ساتان بأكمام واسعة', price:549, oldPrice:null, badge:'new', rating:4.6, reviews:48,
+   img:U('1551163943-3f6a855d1153'), sizes:['S','M','L'], colors:['بيج','أبيض','زيتي'],
+   desc:'بلوزة ساتان بلمعة هادية وأكمام واسعة، تتلبس على بنطلون أو جيبة وتدي لوك شيك من غير مجهود.',
+   material:'ساتان بوليستر ناعم', details:'ياقة V، زرار خلفي، كيّ على حرارة هادية.'},
+  {id:3, cat:'clothes', aud:'women', sub:'home', name:'بيجامة قطن ناعمة', price:429, oldPrice:549, badge:'sale', rating:4.9, reviews:210,
+   img:U('1616627561950-9f746e330187'), sizes:['M','L','XL','XXL'], colors:['سماوي','وردي','رمادي'],
+   desc:'بيجامة قطن خفيفة على الجلد، قصّة مريحة للنوم والبيت، وخامتها بتتنفس في الصيف.',
+   material:'قطن ١٠٠٪', details:'تيشيرت وبنطلون طويل، أستك مريح في الوسط.'},
+  {id:4, cat:'clothes', aud:'women', sub:'home', name:'روب بيت دافي', price:649, oldPrice:null, badge:null, rating:4.7, reviews:76,
+   img:U('1521572163474-6864f9cf17ab'), sizes:['M','L','XL'], colors:['بيج','موف','وردي'],
+   desc:'روب بيت بخامة دافية وملمس ناعم، مثالي لليالي الشتا وكوباية الشاي قدام التلفزيون.',
+   material:'فليس قطني مبطّن', details:'حزام وسط وجيبين، طول لحد الركبة.'},
+
+  /* ===== ملابس رجالي ===== */
+  {id:5, cat:'clothes', aud:'men', sub:'outing', name:'قميص أوكسفورد كلاسيك', price:699, oldPrice:899, badge:'sale', rating:4.7, reviews:98,
+   img:U('1596755094514-f87e34085b2c'), sizes:['M','L','XL','XXL'], colors:['أبيض','سماوي','رمادي'],
+   desc:'قميص أوكسفورد بقصّة مظبوطة، ينفع للشغل والخروجات، وخامته ثابتة بعد الغسيل.',
+   material:'قطن أوكسفورد', details:'أكمام طويلة بزرار، ياقة ثابتة.'},
+  {id:6, cat:'clothes', aud:'men', sub:'outing', name:'جاكيت جلد طبيعي', price:1899, oldPrice:2499, badge:'sale', rating:4.9, reviews:64,
+   img:U('1551028719-00167b16eac5'), sizes:['M','L','XL'], colors:['بني','أسود'],
+   desc:'جاكيت جلد بتصميم عصري وبطانة دافية، قطعة تعيش معاك مواسم وتليق على كل حاجة.',
+   material:'جلد طبيعي ببطانة بوليستر', details:'سوستة معدنية، ٣ جيوب خارجية وجيب داخلي.'},
+  {id:7, cat:'clothes', aud:'men', sub:'home', name:'تيشيرت قطن أساسي', price:299, oldPrice:null, badge:'new', rating:4.5, reviews:187,
+   img:U('1576566588028-4147f3842f27'), sizes:['M','L','XL','XXL'], colors:['أبيض','أسود','أزرق','رمادي'],
+   desc:'تيشيرت قطن تقيل شوية ما بيبينش، أساسي للبيت والمشاوير السريعة تحت أي حاجة.',
+   material:'قطن ١٨٠ جرام', details:'رقبة دائرية مضلعة، قصّة عادية.'},
+  {id:8, cat:'clothes', aud:'men', sub:'home', name:'بنطلون رياضي مريح', price:449, oldPrice:599, badge:'sale', rating:4.6, reviews:143,
+   img:U('1552902865-b72c031ac5ea'), sizes:['M','L','XL','XXL'], colors:['أسود','رمادي','كحلي'],
+   desc:'بنطلون رياضي بخامة مطاطية مريحة، للبيت والجيم والمشاوير، وما بيضيقش مع الحركة.',
+   material:'قطن ممزوج بإيلاستين', details:'أستك ورباط وسط، جيبين جانبيين.'},
+
+  /* ===== ملابس أطفال ===== */
+  {id:9, cat:'clothes', aud:'kids', sub:'outing', name:'فستان بناتي بفيونكة', price:499, oldPrice:649, badge:'sale', rating:4.8, reviews:87,
+   img:U('1476234251651-f353703a034d'), sizes:['٤-٥ سنوات','٦-٧ سنوات','٨-٩ سنوات'], colors:['وردي','أبيض','سماوي'],
+   desc:'فستان بناتي خفيف بفيونكة من ورا، مريح في اللبس وشكله يجنن في الصور والمناسبات.',
+   material:'قطن مبطّن من الداخل', details:'سوستة خلفية مخفية، غسيل بارد.'},
+  {id:10, cat:'clothes', aud:'kids', sub:'outing', name:'طقم أولادي صيفي', price:399, oldPrice:null, badge:'new', rating:4.6, reviews:59,
+   img:U('1503919545889-aef636e10ad4'), sizes:['٣-٤ سنوات','٥-٦ سنوات','٧-٨ سنوات'], colors:['أزرق','أخضر','برتقالي'],
+   desc:'طقم صيفي من تيشيرت وشورت، خامة خفيفة تتحمل اللعب والحركة طول اليوم.',
+   material:'قطن خفيف', details:'شورت بأستك، طباعة ثابتة ما بتبهتش.'},
+  {id:11, cat:'clothes', aud:'kids', sub:'home', name:'بيجامة أطفال برسومات', price:329, oldPrice:429, badge:'sale', rating:4.9, reviews:176,
+   img:U('1519238263530-99bdd11df2ea'), sizes:['٢-٣ سنوات','٤-٥ سنوات','٦-٧ سنوات'], colors:['سماوي','وردي','أصفر'],
+   desc:'بيجامة أطفال قطن برسومات لطيفة، ناعمة على بشرة الأطفال ومريحة في النوم.',
+   material:'قطن ١٠٠٪ آمن على البشرة', details:'أزرار أمامية، أستك واسع ما يعلمش.'},
+  {id:12, cat:'clothes', aud:'kids', sub:'home', name:'تيشيرت أطفال قطن', price:219, oldPrice:null, badge:null, rating:4.5, reviews:92,
+   img:U('1622290291468-a28f7a7dc6a8'), sizes:['٣-٤ سنوات','٥-٦ سنوات','٧-٨ سنوات','٩-١٠ سنوات'], colors:['أبيض','أحمر','أزرق'],
+   desc:'تيشيرت قطن بسيط للبيت واللعب، بيستحمل الغسيل المتكرر ويفضل شكله حلو.',
+   material:'قطن ممشط', details:'رقبة دائرية، قصّة واسعة مريحة.'},
+
+  /* ===== شوزات حريمي ===== */
+  {id:13, cat:'shoes', aud:'women', name:'كعب كلاسيك أنيق', price:999, oldPrice:1299, badge:'sale', rating:4.7, reviews:71,
+   img:U('1543163521-1bf539c55dd2'), sizes:['٣٦','٣٧','٣٨','٣٩','٤٠','٤١'], colors:['أسود','بيج','أحمر'],
+   desc:'كعب كلاسيك بارتفاع مريح ونعل مبطّن، يكمل أي لوك سهرة أو شغل من غير ما يوجع رجلك.',
+   material:'جلد صناعي فاخر', details:'كعب ٧ سم، نعل مانع للانزلاق.'},
+  {id:14, cat:'shoes', aud:'women', name:'سنيكرز أبيض يومي', price:1199, oldPrice:null, badge:'new', rating:4.8, reviews:154,
+   img:U('1560343090-f0409e92791a'), sizes:['٣٦','٣٧','٣٨','٣٩','٤٠','٤١'], colors:['أبيض','وردي'],
+   desc:'سنيكرز أبيض خفيف يمشي مع الفستان والبنطلون، ونعله الطري بيخلي المشي الطويل سهل.',
+   material:'جلد صناعي ونعل EVA', details:'وزن خفيف، فرشة داخلية قابلة للفك.'},
+  {id:15, cat:'shoes', aud:'women', name:'بوت شتوي قصير', price:1399, oldPrice:1799, badge:'sale', rating:4.6, reviews:43,
+   img:U('1520639888713-7851133b1ed0'), sizes:['٣٧','٣٨','٣٩','٤٠','٤١'], colors:['بني','أسود'],
+   desc:'بوت قصير ببطانة دافية وسوستة جانبية، شكله شيك وعملي في أيام الشتا والمطر الخفيف.',
+   material:'شمواه صناعي مقاوم للمياه', details:'نعل سميك، بطانة فرو خفيفة.'},
+  {id:16, cat:'shoes', aud:'women', name:'صندل صيفي مريح', price:649, oldPrice:null, badge:null, rating:4.4, reviews:66,
+   img:U('1603487742131-4160ec999306'), sizes:['٣٦','٣٧','٣٨','٣٩','٤٠'], colors:['بيج','ذهبي','أبيض'],
+   desc:'صندل صيفي بحزام قابل للتعديل ونعل مريح، للخروجات النهارية والمصيف.',
+   material:'جلد صناعي طري', details:'إبزيم معدني، نعل مرن.'},
+
+  /* ===== شوزات رجالي ===== */
+  {id:17, cat:'shoes', aud:'men', name:'سنيكرز رياضي أحمر', price:1499, oldPrice:1899, badge:'sale', rating:4.8, reviews:203,
+   img:U('1542291026-7eec264c27ff'), sizes:['٤١','٤٢','٤٣','٤٤','٤٥'], colors:['أحمر','أسود','أزرق'],
+   desc:'سنيكرز رياضي بنعل هوائي بيمتص الصدمات، للجري والمشاوير الطويلة وشكله يلفت النظر.',
+   material:'قماش شبكي قابل للتنفس', details:'نعل هوائي، وزن خفيف جداً.'},
+  {id:18, cat:'shoes', aud:'men', name:'حذاء رانينج خفيف', price:1299, oldPrice:null, badge:'new', rating:4.7, reviews:118,
+   img:U('1543508282-6319a3e2621f'), sizes:['٤١','٤٢','٤٣','٤٤','٤٥','٤٦'], colors:['أزرق','رمادي','أسود'],
+   desc:'حذاء رانينج مصمم للمسافات، ثبات كويس للكعب وتهوية ممتازة للرجل.',
+   material:'شبك هندسي ونعل فوم', details:'دعم لقوس القدم، رباط مرن.'},
+  {id:19, cat:'shoes', aud:'men', name:'حذاء كلاسيك جلد', price:1599, oldPrice:1999, badge:'sale', rating:4.9, reviews:88,
+   img:U('1533867617858-e7b97e060509'), sizes:['٤١','٤٢','٤٣','٤٤','٤٥'], colors:['أسود','بني'],
+   desc:'حذاء كلاسيك جلد بخياطة نضيفة، للشغل والمناسبات الرسمية وبيعيش سنين مع العناية.',
+   material:'جلد طبيعي', details:'نعل جلد مدعم بالمطاط، بطانة جلد.'},
+  {id:20, cat:'shoes', aud:'men', name:'سنيكرز أبيض كاجوال', price:1099, oldPrice:null, badge:null, rating:4.6, reviews:167,
+   img:U('1600185365483-26d7a4cc7519'), sizes:['٤١','٤٢','٤٣','٤٤','٤٥'], colors:['أبيض','بيج'],
+   desc:'سنيكرز أبيض بسيط يليق على كل حاجة في دولابك، من الجينز للشورت.',
+   material:'جلد صناعي أملس', details:'سهل التنضيف، نعل مطاطي.'},
+
+  /* ===== شوزات أطفال ===== */
+  {id:21, cat:'shoes', aud:'kids', name:'سنيكرز أطفال ملون', price:599, oldPrice:749, badge:'sale', rating:4.7, reviews:94,
+   img:U('1560769629-975ec94e6a86'), sizes:['٢٨','٢٩','٣٠','٣١','٣٢','٣٣'], colors:['أصفر','أزرق','وردي'],
+   desc:'سنيكرز أطفال بألوان مبهجة ونعل طري، بيساعد على الحركة واللعب من غير ما يضايق الرجل.',
+   material:'قماش ونعل EVA', details:'لزق سهل الفتح والقفل للأطفال.'},
+  {id:22, cat:'shoes', aud:'kids', name:'حذاء مدرسة أسود', price:549, oldPrice:null, badge:null, rating:4.5, reviews:121,
+   img:U('1514989940723-e8e51635b782'), sizes:['٣٠','٣١','٣٢','٣٣','٣٤','٣٥'], colors:['أسود'],
+   desc:'حذاء مدرسة متين بجلد يتحمل الاستعمال اليومي، وسهل التنضيف بعد يوم طويل.',
+   material:'جلد صناعي متين', details:'نعل مانع للانزلاق، خياطة مقواة.'},
+  {id:23, cat:'shoes', aud:'kids', name:'صندل أطفال صيفي', price:379, oldPrice:479, badge:'sale', rating:4.4, reviews:52,
+   img:U('1602273660127-a0000560a4c1'), sizes:['٢٦','٢٧','٢٨','٢٩','٣٠'], colors:['أزرق','وردي','أخضر'],
+   desc:'صندل صيفي خفيف بحزام قابل للتعديل، للبحر واللعب بره البيت.',
+   material:'مطاط طري آمن', details:'بيتنضف بالمياه، نعل مرن.'},
+  {id:24, cat:'shoes', aud:'kids', name:'حذاء رياضي أطفال', price:649, oldPrice:null, badge:'new', rating:4.8, reviews:73,
+   img:U('1595950653106-6c9ebd614d3a'), sizes:['٣١','٣٢','٣٣','٣٤','٣٥','٣٦'], colors:['أبيض','أحمر','كحلي'],
+   desc:'حذاء رياضي للأطفال بنعل بيمتص الصدمات، مناسب لحصص الرياضة والجري واللعب.',
+   material:'شبك قابل للتنفس', details:'فرشة طبية خفيفة، رباط مطاطي.'},
+
+  /* ===== شنط حريمي ===== */
+  {id:25, cat:'bags', aud:'women', name:'شنطة يد جلد أنيقة', price:1199, oldPrice:1549, badge:'sale', rating:4.9, reviews:146,
+   img:U('1584917865442-de89df76afd3'), sizes:['مقاس واحد'], colors:['بيج','أسود','بني'],
+   desc:'شنطة يد بتصميم راقي وحجم عملي يشيل كل احتياجاتك اليومية، وتكمل أي لوك.',
+   material:'جلد صناعي فاخر', details:'جيب داخلي بسوستة، حزام كتف قابل للفك.'},
+  {id:26, cat:'bags', aud:'women', name:'شنطة كروس عملية', price:749, oldPrice:null, badge:'new', rating:4.7, reviews:89,
+   img:U('1548036328-c9fa89d128fa'), sizes:['مقاس واحد'], colors:['وردي','أسود','بيج'],
+   desc:'شنطة كروس خفيفة بحزام قابل للتعديل، للمشاوير والخروجات السريعة وإيدك فاضية.',
+   material:'جلد صناعي ناعم', details:'٣ جيوب، قفل مغناطيسي.'},
+  {id:27, cat:'bags', aud:'women', name:'شنطة توت قماش', price:449, oldPrice:579, badge:'sale', rating:4.5, reviews:112,
+   img:U('1547949003-9792a18a2601'), sizes:['مقاس واحد'], colors:['أبيض','بيج','أخضر'],
+   desc:'شنطة توت واسعة للجامعة والسوق والشغل، بتشيل لابتوب وكتب وحاجات كتير.',
+   material:'قماش كانفس تقيل', details:'جيب داخلي صغير، يد طويلة للكتف.'},
+  {id:28, cat:'bags', aud:'women', name:'كلاتش سهرة لامع', price:699, oldPrice:null, badge:null, rating:4.6, reviews:41,
+   img:U('1566150905458-1bf1fc113f0d'), sizes:['مقاس واحد'], colors:['ذهبي','أسود','أحمر'],
+   desc:'كلاتش سهرة بلمعة أنيقة وسلسلة معدنية، للمناسبات والأفراح ويشيل الأساسيات.',
+   material:'خامة لامعة ببطانة ساتان', details:'سلسلة قابلة للفك، قفل كبس.'},
+
+  /* ===== شنط رجالي ===== */
+  {id:29, cat:'bags', aud:'men', name:'شنطة ظهر جلد', price:1099, oldPrice:1399, badge:'sale', rating:4.8, reviews:134,
+   img:U('1553062407-98eeb64c6a62'), sizes:['مقاس واحد'], colors:['بني','أسود'],
+   desc:'شنطة ظهر بجيب مبطّن للابتوب وتصميم شيك ينفع للشغل والسفر القصير.',
+   material:'جلد صناعي مقاوم للمياه', details:'جيب لابتوب ١٥ بوصة، منفذ USB خارجي.'},
+  {id:30, cat:'bags', aud:'men', name:'شنطة كروس رجالي', price:599, oldPrice:null, badge:'new', rating:4.6, reviews:97,
+   img:U('1591561954557-26941169b49e'), sizes:['مقاس واحد'], colors:['أسود','رمادي','كحلي'],
+   desc:'شنطة كروس صغيرة للموبايل والمحفظة والمفاتيح، عملية في المشاوير والزحمة.',
+   material:'نايلون مقاوم للخدش', details:'جيب خلفي مخفي ضد السرقة.'},
+  {id:31, cat:'bags', aud:'men', name:'شنطة لابتوب رسمية', price:1349, oldPrice:1699, badge:'sale', rating:4.7, reviews:58,
+   img:U('1491637639811-60e2756cc1c7'), sizes:['مقاس واحد'], colors:['أسود','بني'],
+   desc:'شنطة لابتوب بتصميم رسمي وتقسيمة ذكية للأوراق والشاحن وكل أدوات الشغل.',
+   material:'جلد صناعي فاخر', details:'تناسب لابتوب لحد ١٦ بوصة، حزام كتف مبطّن.'},
+  {id:32, cat:'bags', aud:'men', name:'محفظة جلد طبيعي', price:399, oldPrice:null, badge:null, rating:4.8, reviews:221,
+   img:U('1627123424574-724758594e93'), sizes:['مقاس واحد'], colors:['بني','أسود'],
+   desc:'محفظة جلد طبيعي بجيوب كروت كفاية وحجم مظبوط في الجيب، وبتحلو مع الاستعمال.',
+   material:'جلد طبيعي', details:'٨ جيوب كروت وجيبين للنقود.'},
+
+  /* ===== شنط أطفال ===== */
+  {id:33, cat:'bags', aud:'kids', name:'شنطة مدرسة برسومات', price:549, oldPrice:699, badge:'sale', rating:4.7, reviews:108,
+   img:U('1497633762265-9d179a990aa6'), sizes:['مقاس واحد'], colors:['أزرق','وردي','أخضر'],
+   desc:'شنطة مدرسة خفيفة بظهر مبطّن ورسومات يحبها الأطفال، وبتشيل الكتب والأدوات كلها.',
+   material:'بوليستر مقاوم للمياه', details:'جيب جانبي للزمزمية، حمالات قابلة للتعديل.'},
+  {id:34, cat:'bags', aud:'kids', name:'شنطة كروس أطفال', price:299, oldPrice:null, badge:'new', rating:4.5, reviews:47,
+   img:U('1553735558-847e83e2b8a7'), sizes:['مقاس واحد'], colors:['وردي','سماوي','أصفر'],
+   desc:'شنطة كروس صغيرة ولطيفة لخروجات الأطفال، تشيل لعبهم الصغيرة وحاجاتهم.',
+   material:'قماش خفيف ناعم', details:'حزام قابل للتعديل، سوستة آمنة.'},
+  {id:35, cat:'bags', aud:'kids', name:'شنطة ظهر صغيرة ملونة', price:429, oldPrice:529, badge:'sale', rating:4.6, reviews:69,
+   img:U('1503676260728-1c00da094a0b'), sizes:['مقاس واحد'], colors:['برتقالي','موف','أخضر'],
+   desc:'شنطة ظهر صغيرة بألوان مبهجة للحضانة والرحلات، خفيفة على ضهر الطفل.',
+   material:'بوليستر متين', details:'جيب أمامي بسوستة، يد علوية للحمل.'},
+  {id:36, cat:'bags', aud:'kids', name:'شنطة أكل مدرسية', price:249, oldPrice:null, badge:null, rating:4.4, reviews:83,
+   img:U('1546069901-ba9599a7e63c'), sizes:['مقاس واحد'], colors:['أزرق','وردي','رمادي'],
+   desc:'شنطة أكل مبطّنة بتحافظ على حرارة الأكل، سهلة التنضيف وحجمها مناسب للانش بوكس.',
+   material:'بطانة عازلة للحرارة', details:'جيب شبكي داخلي، يد وحزام كتف.'}
+];
+
+/* ===================== حالة المتجر ===================== */
+const state = { cat:'all', aud:'all', sub:'all', query:'', sort:'featured', favOnly:false };
+const favorites = new Set();
+let cart = [];           /* {id, size, color, qty} */
+let current = null;      /* المنتج المفتوح في المودال */
+let selSize = '', selColor = '', selQty = 1;
+
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString('ar-EG') + ' جنيه';
+const byId = id => PRODUCTS.find(p => p.id === id);
+const discount = p => p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+
+function catLabel(p){
+  let s = CATS[p.cat] + ' ' + AUDS[p.aud];
+  if (p.cat === 'clothes' && p.sub) s += ' — ' + SUBS[p.sub];
+  return s;
+}
+function starsHTML(p){
+  const full = Math.round(p.rating);
+  return '★'.repeat(full) + '☆'.repeat(5 - full) +
+    ' <span>' + p.rating.toLocaleString('ar-EG') + ' (' + p.reviews.toLocaleString('ar-EG') + ' تقييم)</span>';
+}
+
+/* ===================== أزرار التنقل والفلاتر ===================== */
+function buildChips(rowId, items, key){
+  const row = $(rowId);
+  row.querySelectorAll('.chip').forEach(c => c.remove());
+  items.forEach(([val, label]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state[key] === val ? ' active' : '');
+    b.textContent = label;
+    b.onclick = () => { state[key] = val; if (key === 'cat' && val !== 'clothes') state.sub = 'all'; render(); };
+    row.appendChild(b);
+  });
+}
+function buildNav(){
+  const nav = $('mainNav');
+  nav.innerHTML = '';
+  [['all','الكل'],['clothes','الملابس 👗'],['shoes','الشوزات 👟'],['bags','الشنط 👜']].forEach(([val,label]) => {
+    const b = document.createElement('button');
+    b.className = state.cat === val ? 'active' : '';
+    b.textContent = label;
+    b.onclick = () => { state.cat = val; if (val !== 'clothes') state.sub = 'all'; render(); scrollShop(); };
+    nav.appendChild(b);
+  });
+}
+function scrollShop(){ $('shop').scrollIntoView({behavior:'smooth'}); }
+
+/* ===================== عرض المنتجات ===================== */
+function filtered(){
+  let list = PRODUCTS.filter(p =>
+    (state.cat === 'all' || p.cat === state.cat) &&
+    (state.aud === 'all' || p.aud === state.aud) &&
+    (state.cat !== 'clothes' || state.sub === 'all' || p.sub === state.sub) &&
+    (!state.favOnly || favorites.has(p.id)) &&
+    (!state.query || (p.name + ' ' + catLabel(p) + ' ' + p.desc).includes(state.query))
+  );
+  if (state.sort === 'price-asc')  list.sort((a,b) => a.price - b.price);
+  if (state.sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  if (state.sort === 'discount')   list.sort((a,b) => discount(b) - discount(a));
+  if (state.sort === 'rating')     list.sort((a,b) => b.rating - a.rating);
+  return list;
+}
+
+function render(){
+  buildNav();
+  buildChips('catRow', [['all','الكل'],['clothes','ملابس'],['shoes','شوزات'],['bags','شنط']], 'cat');
+  buildChips('audRow', [['all','الكل'],['women','حريمي'],['men','رجالي'],['kids','أطفال']], 'aud');
+  const subRow = $('subRow');
+  subRow.hidden = state.cat !== 'clothes';
+  if (!subRow.hidden) buildChips('subRow', [['all','الكل'],['outing','خروج'],['home','بيت']], 'sub');
+
+  let title = state.cat === 'all' ? 'كل المنتجات' : CATS[state.cat];
+  if (state.aud !== 'all') title += ' — ' + AUDS[state.aud];
+  if (state.cat === 'clothes' && state.sub !== 'all') title += ' (' + SUBS[state.sub] + ')';
+  if (state.favOnly) title = 'المفضلة ♡';
+  $('shopTitle').textContent = title;
+
+  const list = filtered();
+  $('resultsLine').innerHTML = 'بنعرض <b>' + list.length.toLocaleString('ar-EG') + '</b> منتج' +
+    (state.query ? ' لبحث «' + state.query + '»' : '');
+
+  const grid = $('grid');
+  grid.innerHTML = '';
+  if (!list.length){
+    grid.innerHTML = '<div class="empty">مفيش منتجات مطابقة دلوقتي 😕<br>جرّب تغيّر الفلاتر أو كلمة البحث.</div>';
+    return;
+  }
+  list.forEach((p, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.style.animationDelay = Math.min(i * 45, 450) + 'ms';
+    const badge = p.badge === 'sale' && discount(p)
+      ? '<span class="badge sale">خصم ' + discount(p).toLocaleString('ar-EG') + '٪</span>'
+      : p.badge === 'new' ? '<span class="badge new">جديد ✨</span>' : '';
+    card.innerHTML =
+      '<div class="card-media">' + badge +
+        '<button class="heart' + (favorites.has(p.id) ? ' on' : '') + '" aria-label="المفضلة">' +
+          (favorites.has(p.id) ? '♥' : '♡') + '</button>' +
+        '<img loading="lazy" src="' + p.img + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
+        '<button class="quick-add">+ أضف للسلة بسرعة</button>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<p class="card-cat">' + catLabel(p) + '</p>' +
+        '<h3 class="card-name">' + p.name + '</h3>' +
+        '<p class="stars">' + starsHTML(p) + '</p>' +
+        '<div class="price-row"><span class="price">' + money(p.price) + '</span>' +
+          (p.oldPrice ? '<span class="old-price">' + money(p.oldPrice) + '</span>' : '') +
+        '</div>' +
+      '</div>';
+    card.onclick = () => openModal(p);
+    card.querySelector('.heart').onclick = e => {
+      e.stopPropagation();
+      favorites.has(p.id) ? favorites.delete(p.id) : favorites.add(p.id);
+      render();
+    };
+    card.querySelector('.quick-add').onclick = e => {
+      e.stopPropagation();
+      addToCart(p, p.sizes[Math.min(1, p.sizes.length - 1)], p.colors[0], 1);
+    };
+    grid.appendChild(card);
+  });
+}
+
+/* ===================== مودال التفاصيل ===================== */
+function openModal(p){
+  current = p; selSize = p.sizes[Math.min(1, p.sizes.length - 1)]; selColor = p.colors[0]; selQty = 1;
+  $('mImg').src = p.img; $('mImg').alt = p.name;
+  $('mImg').onerror = function(){ this.onerror = null; this.src = FALLBACK; };
+  $('mCat').textContent = catLabel(p);
+  $('mName').textContent = p.name;
+  $('mStars').innerHTML = starsHTML(p);
+  $('mPrice').textContent = money(p.price);
+  $('mOld').textContent = p.oldPrice ? money(p.oldPrice) : '';
+  $('mDesc').textContent = p.desc;
+  $('mMaterial').textContent = p.material;
+  $('mDetails').textContent = p.details;
+  $('qtyVal').textContent = '1';
+  drawOptions();
+  $('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function drawOptions(){
+  const sBox = $('mSizes'); sBox.innerHTML = '';
+  current.sizes.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'size-btn' + (s === selSize ? ' active' : '');
+    b.textContent = s;
+    b.onclick = () => { selSize = s; drawOptions(); };
+    sBox.appendChild(b);
+  });
+  const cBox = $('mColors'); cBox.innerHTML = '';
+  current.colors.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'color-btn' + (c === selColor ? ' active' : '');
+    b.innerHTML = '<span class="swatch" style="background:' + (COLOR_HEX[c] || '#ccc') + '"></span>' + c;
+    b.onclick = () => { selColor = c; drawOptions(); };
+    cBox.appendChild(b);
+  });
+}
+function closeModal(){
+  $('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('modalClose').onclick = closeModal;
+$('modalOverlay').onclick = e => { if (e.target === $('modalOverlay')) closeModal(); };
+$('qtyPlus').onclick = () => { selQty = Math.min(selQty + 1, 10); $('qtyVal').textContent = selQty.toLocaleString('ar-EG'); };
+$('qtyMinus').onclick = () => { selQty = Math.max(selQty - 1, 1); $('qtyVal').textContent = selQty.toLocaleString('ar-EG'); };
+$('mAdd').onclick = () => { addToCart(current, selSize, selColor, selQty); closeModal(); };
+
+/* ===================== السلة ===================== */
+function addToCart(p, size, color, qty){
+  const found = cart.find(i => i.id === p.id && i.size === size && i.color === color);
+  if (found) found.qty = Math.min(found.qty + qty, 10);
+  else cart.push({id:p.id, size, color, qty});
+  drawCart();
+  toast('اتضاف «' + p.name + '» للسلة 🛍️');
+}
+function drawCart(){
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  $('cartCount').textContent = count.toLocaleString('ar-EG');
+  const box = $('drawerItems');
+  box.innerHTML = '';
+  if (!cart.length){
+    box.innerHTML = '<div class="cart-empty">السلة فاضية لسه 🛒<br>يلا اختار حاجة تعجبك!</div>';
+  }
+  cart.forEach((item, idx) => {
+    const p = byId(item.id);
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML =
+      '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
+      '<div style="flex:1"><h4>' + p.name + '</h4>' +
+      '<p class="ci-meta">المقاس: ' + item.size + ' — اللون: ' + item.color + '</p>' +
+      '<p class="ci-price">' + money(p.price * item.qty) + '</p>' +
+      '<div class="ci-controls">' +
+        '<button data-act="minus" aria-label="تقليل">−</button><b>' + item.qty.toLocaleString('ar-EG') + '</b>' +
+        '<button data-act="plus" aria-label="زيادة">+</button>' +
+        '<button class="ci-remove" data-act="remove">حذف</button>' +
+      '</div></div>';
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (b.dataset.act === 'plus')  item.qty = Math.min(item.qty + 1, 10);
+      if (b.dataset.act === 'minus') item.qty -= 1;
+      if (b.dataset.act === 'remove' || item.qty < 1) cart.splice(idx, 1);
+      drawCart();
+    });
+    box.appendChild(el);
+  });
+  const sub = cart.reduce((s,i) => s + byId(i.id).price * i.qty, 0);
+  const ship = sub === 0 ? 0 : (sub >= 1500 ? 0 : 60);
+  $('subTotal').textContent = money(sub);
+  $('shipCost').textContent = sub === 0 ? '—' : (ship === 0 ? 'مجاني 🎉' : money(ship));
+  $('grandTotal').textContent = money(sub + ship);
+}
+function openCart(){ $('drawerWrap').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeCart(){ $('drawerWrap').classList.remove('open'); document.body.style.overflow = ''; }
+$('cartBtn').onclick = openCart;
+$('drawerClose').onclick = closeCart;
+$('drawerBg').onclick = closeCart;
+$('checkoutBtn').onclick = () => {
+  if (!cart.length) return toast('السلة فاضية، ضيف منتج الأول 🛒');
+  toast('دي نسخة تجريبية للعرض — إتمام الطلب هيتفعّل عند الإطلاق ✅');
+};
+
+/* ===================== بحث / فرز / تنقل سريع ===================== */
+function bindSearch(input, other){
+  input.addEventListener('input', () => {
+    state.query = input.value.trim();
+    other.value = input.value;
+    render();
+  });
+}
+bindSearch($('searchInput'), $('searchInputM'));
+bindSearch($('searchInputM'), $('searchInput'));
+$('sortSelect').onchange = e => { state.sort = e.target.value; render(); };
+$('favBtn').onclick = () => {
+  state.favOnly = !state.favOnly;
+  $('favBtn').textContent = state.favOnly ? '♥' : '♡';
+  render(); scrollShop();
+};
+document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => {
+  state.cat = b.dataset.goto; state.favOnly = false;
+  if (state.cat !== 'clothes') state.sub = 'all';
+  render(); scrollShop();
+});
+document.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => {
+  state.aud = b.dataset.aud; state.favOnly = false;
+  render(); scrollShop();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeModal(); closeCart(); } });
+
+let toastTimer;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* إظهار بحث الموبايل في الشاشات الصغيرة */
+if (window.matchMedia('(max-width:760px)').matches){
+  document.querySelector('.hsearch.mobile').style.display = 'flex';
+}
+
+render();
+drawCart();
+</script>
+</body>
+</html>
