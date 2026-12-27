@@ -182,7 +182,7 @@ footer button:hover{color:#f0c987}
 /* لف 360 وزوم يدوي بالكامل من الزائر للشوزات والشنط بس، من غير أي حركة تلقائية */
 /* من غير إطار ولا كارت ولا خلفية لوحة: منطقة العرض على خلفية الصفحة نفسها،
    وحواف صورة الشوز/الشنطة بتذوب فيها بتدرج إخفاء ناعم زي الملابس بالظبط */
-.p-media.spin-viewer{perspective:850px;perspective-origin:50% 38%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;background:var(--bg);border:none;border-radius:0;box-shadow:none}
+.p-media.spin-viewer{perspective:680px;perspective-origin:50% 38%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;background:var(--bg);border:none;border-radius:0;box-shadow:none}
 .p-media.spin-viewer:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:none}
 .p-media.spin-viewer.dragging{cursor:grabbing}
 .spin-shadow{position:absolute;bottom:6%;inset-inline:14%;height:46px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,38,24,.42),rgba(60,38,24,.18) 45%,transparent 72%);filter:blur(6px);z-index:1;pointer-events:none;will-change:transform,opacity}
@@ -190,11 +190,19 @@ footer button:hover{color:#f0c987}
 .spin-rotator{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;will-change:transform;background:transparent;border:none;border-radius:0;box-shadow:none}
 .spin-rotator.smooth{transition:transform .4s ease}
 .spin-rotator.tilt-smooth{transition:transform .18s ease-out}
-.spin-rotator img{pointer-events:none;-webkit-user-drag:none;border:none;border-radius:0;box-shadow:none;background:transparent;
+/* طبقات إزاحة متراكبة (extrusion): نسخ من الصورة على أعماق مختلفة
+   تدي القطعة سمك وحجم حقيقي وهي بتلف، فالجنب يبان جسم مش خط */
+.spin-rotator .spin-layer{transition:filter .45s ease;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;border:none;border-radius:0;box-shadow:none;background:transparent;backface-visibility:visible;-webkit-backface-visibility:visible;
   -webkit-mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%);
   mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%)}
+.spin-rotator .spin-layer.pulse{animation:spinPulse .45s ease}
+@keyframes spinPulse{0%{transform:translateZ(34px) scale(1)}40%{transform:translateZ(34px) scale(1.035)}100%{transform:translateZ(34px) scale(1)}}
+.spin-face{position:absolute;inset:0;pointer-events:none;border:none;border-radius:0;box-shadow:none;
+  -webkit-mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%);
+  mask-image:radial-gradient(ellipse 82% 82% at 50% 48%,#000 58%,transparent 99%)}
+.spin-angle-tag{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);font-weight:900;font-size:13px;padding:5px 16px;border-radius:999px;pointer-events:none}
 @supports ((-webkit-mask-composite:source-in) or (mask-composite:intersect)){
-  .spin-rotator img{
+  .spin-rotator .spin-layer{
     -webkit-mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
@@ -1226,12 +1234,44 @@ function colorFilterFor(p, color, preserveBg){
   const dh = ((t.h - bt.h) % 360 + 360) % 360;
   return 'hue-rotate(' + dh + 'deg) saturate(' + t.s + ') brightness(' + (preserveBg ? Math.max(1, t.b) : t.b) + ')';
 }
+/* طبقات السمك: 25 نسخة من الصورة من الضهر للوش على عمق 68px،
+   الطبقات اللي في النص أغمق فالجنب يبان جسم له سمك وإضاءة */
+const SPIN_LAYERS = 25, SPIN_DEPTH = 68;
+function spinLayerBrightness(i){
+  const t = i / (SPIN_LAYERS - 1); /* 0 ضهر، 1 وش */
+  return (0.88 + 0.12 * t - 0.42 * Math.sin(Math.PI * t)).toFixed(3);
+}
+function spinLayersHTML(p){
+  let out = '';
+  for (let i = 0; i < SPIN_LAYERS; i++){
+    const z = (-SPIN_DEPTH / 2 + SPIN_DEPTH * i / (SPIN_LAYERS - 1)).toFixed(1);
+    const front = i === SPIN_LAYERS - 1;
+    out += '<img class="spin-layer' + (front ? ' p-img' : '') + '"' +
+      (front ? ' id="pMediaImg"' : ' aria-hidden="true"') +
+      ' draggable="false" src="' + p.img + '" alt="' +
+      (front ? p.name + ' باللون ' + selColor : '') + '" data-b="' + spinLayerBrightness(i) + '" ' +
+      'style="transform:translateZ(' + z + 'px);filter:' + colorFilterFor(p, selColor) +
+        ' brightness(' + spinLayerBrightness(i) + ')" ' +
+      'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">';
+  }
+  return out;
+}
+function spinFaceLabel(angle){
+  const a = ((angle % 360) + 360) % 360;
+  if (a < 45 || a >= 315) return 'الوش';
+  if (a < 135) return 'الجنب';
+  if (a < 225) return 'الضهر';
+  return 'الجنب التاني';
+}
 /* الضغط على زر لون: الملابس تقفز في تقليب الشماعات،
    والشوزات والشنط صورة ثابتة لونها يتبدل فوراً بنبضة خفيفة */
 function applyProductColor(color){
   if (current && current.cat === 'clothes'){ jumpShowcaseColor(color); return; }
   const img = $('pMediaImg'); if (!img || !current) return;
-  img.style.filter = colorFilterFor(current, color);
+  const cf = colorFilterFor(current, color);
+  document.querySelectorAll('.spin-layer').forEach(l=>{
+    l.style.filter = cf + ' brightness(' + (l.dataset.b || 1) + ')';
+  });
   img.alt = current.name + ' باللون ' + color;
   const tag = $('pColorTag');
   if (tag) tag.textContent = 'اللون: ' + color;
@@ -1251,11 +1291,11 @@ function productMediaHTML(p, badge){
         'aria-label="عرض ' + p.name + ': اسحب يمين وشمال للف 360 درجة، وكبّر وصغّر بالزراير أو القرص">' + badge +
       '<span class="color-tag" id="pColorTag" aria-live="polite">اللون: ' + selColor + '</span>' +
       '<div class="spin-shadow" id="spinShadow"></div>' +
-      '<div class="spin-rotator" id="spinRotator">' +
-        '<img class="p-img" id="pMediaImg" draggable="false" src="' + p.img + '" alt="' + p.name + ' باللون ' + selColor + '" ' +
-          'style="filter:' + colorFilterFor(p, selColor) + '" ' +
-          'onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
+      '<div class="spin-rotator" id="spinRotator">' + spinLayersHTML(p) +
+        '<div class="spin-face" id="spinFaceFront" style="transform:translateZ(35px)"></div>' +
+        '<div class="spin-face" id="spinFaceBack" style="transform:translateZ(-35px) rotateY(180deg)"></div>' +
       '</div>' +
+      '<span class="spin-angle-tag" id="spinAngleTag" aria-live="polite">الوش</span>' +
       '<div class="spin-shade" id="spinShade"></div>' +
       '<div class="spin-light" id="spinLight"></div>' +
       '<span class="spin-hint" id="spinHint">اسحب للف 360°</span>' +
@@ -1535,7 +1575,7 @@ function renderSpinViewer(smooth){
   /* إضاءة ثابتة والقطعة بتلف قدامها: جنب ينوّر وجنب يضلّم حسب الزاوية */
   const shade = $('spinShade');
   if (shade){
-    shade.style.opacity = (.12 + Math.abs(sn) * .38).toFixed(3);
+    shade.style.opacity = (.16 + Math.abs(sn) * .52).toFixed(3);
     shade.style.background = 'linear-gradient(' + (sn >= 0 ? '90deg' : '270deg') +
       ', rgba(40,25,15,.6), transparent 58%)';
   }
@@ -1546,6 +1586,16 @@ function renderSpinViewer(smooth){
       '% 38%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%)';
     light.style.opacity = (.35 + Math.abs(cs) * .45).toFixed(3);
   }
+  /* وش وضهر: تظليل كل وش حسب مواجهته للنور الثابت، وبادج بيقول الزاوية */
+  const ff = $('spinFaceFront'), fb = $('spinFaceBack');
+  if (ff) ff.style.background = 'linear-gradient(90deg, rgba(40,25,15,' +
+    Math.max(0, -sn * .45).toFixed(3) + '), transparent 55%, rgba(40,25,15,' +
+    Math.max(0, sn * .45).toFixed(3) + '))';
+  if (fb) fb.style.background = 'linear-gradient(90deg, rgba(40,25,15,' +
+    Math.max(0, sn * .5).toFixed(3) + '), transparent 55%, rgba(40,25,15,' +
+    Math.max(0, -sn * .5).toFixed(3) + '))';
+  const at = $('spinAngleTag');
+  if (at){ const lbl = spinFaceLabel(spinAngle); if (at.textContent !== lbl) at.textContent = lbl; }
   /* ظل أرضي حي: بيتحرك مع اللفة، ويضيق وهي من الجنب، ويكبر ويخف مع الزوم */
   const shadow = $('spinShadow');
   if (shadow){
