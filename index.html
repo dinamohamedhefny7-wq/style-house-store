@@ -60,7 +60,9 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 
 /* Product page — hanger-flip showcase (clothes): colour layers stacked on a rail,
    front one flips sideways like turning hangers, the next advances from behind */
-.flip-stage{perspective:1400px;perspective-origin:50% 42%;background:radial-gradient(ellipse 90% 70% at 50% 42%,var(--tint,#fde8e4) 0%,#fdf6ef 68%,#f9ecdf 100%);transition:background .8s ease;touch-action:pan-y}
+/* من غير إطار ولا كارت بيج: المسرح على خلفية الصفحة نفسها بالظبط،
+   فالفستان والشماعة والرابطة باينين كأنهم معلقين في الهوا قدامها */
+.p-media.flip-stage{perspective:1400px;perspective-origin:50% 42%;background:var(--bg);box-shadow:none;border-radius:0;touch-action:pan-y}
 .flip-stage .rail{position:absolute;top:9%;inset-inline:5%;height:7px;border-radius:99px;background:linear-gradient(180deg,#c8a583,#9a7350);box-shadow:0 3px 8px rgba(90,60,35,.35);z-index:1}
 .flip-stage .rail::before,.flip-stage .rail::after{content:'';position:absolute;top:-16px;width:7px;height:20px;border-radius:99px;background:#9a7350}
 .flip-stage .rail::before{inset-inline-start:6%}
@@ -68,16 +70,18 @@ nav.main-nav button.active{background:var(--ink);color:#fff}
 .flip-stage .floor{position:absolute;bottom:5.5%;inset-inline:16%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,35,.28),transparent 70%);z-index:0;will-change:transform,opacity}
 .flip-stack{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;pointer-events:none}
 .flip-layer{position:absolute;top:5%;left:50%;height:90%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 12%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
-.flip-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 18px 34px rgba(60,38,24,.22);pointer-events:none;user-select:none;-webkit-user-drag:none}
-.flip-layer.is-dress{background:linear-gradient(180deg,#fffaf3,#f8ecdd);border-radius:18px;box-shadow:0 18px 34px rgba(60,38,24,.18);overflow:hidden}
+.flip-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+/* خلفية طبقة الفستان بلون الصفحة نفسه: صورة الشماعة البيضاء بتندمج فيها
+   بـmultiply فمفيش أي مستطيل باين حوالين الفستان */
+.flip-layer.is-dress{background:var(--bg);border-radius:0;box-shadow:none;overflow:visible}
 .flip-layer.is-dress img{object-fit:contain;mix-blend-mode:multiply;border-radius:0;box-shadow:none}
 .flip-layer img.hanger-top{clip-path:polygon(47% 10%,54% 10%,55% 16.5%,72% 23.5%,74.5% 26.5%,67% 26.5%,58% 20.5%,42% 20.5%,33% 26.5%,25.5% 26.5%,28% 23.5%,45% 16.5%)}
 .flip-layer:not(.is-dress)::before{content:'';position:absolute;left:50%;top:-20px;width:3px;height:24px;border-radius:99px;background:#8a6a4d;transform:translateX(-50%);z-index:-1}
 .flip-layer:not(.is-dress)::after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(105deg,rgba(70,45,30,.28),transparent 55%);opacity:0;transition:opacity .6s ease;pointer-events:none}
 .flip-layer.is-behind:not(.is-dress)::after{opacity:.55}
 .flip-layer.is-back:not(.is-dress)::after{opacity:.9}
-.flip-stage .color-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:6;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
-.flip-stage .pause-btn{position:absolute;bottom:16px;inset-inline-end:16px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-size:15px;display:grid;place-items:center;color:var(--ink)}
+.flip-stage .color-tag{position:absolute;top:16px;inset-inline-start:16px;z-index:6;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);font-weight:900;font-size:15px;padding:5px 16px;border-radius:999px}
+.flip-stage .pause-btn{position:absolute;bottom:16px;inset-inline-end:16px;z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);font-size:15px;display:grid;place-items:center;color:var(--ink)}
 .flip-stage .badge{z-index:6}
 
 /* Category tiles */
@@ -1108,11 +1112,6 @@ const COLOR_FILTER = {
   'كحلي':'hue-rotate(215deg) saturate(.9) brightness(.55)', 'أصفر':'hue-rotate(48deg) saturate(1.1) brightness(1.12)',
   'برتقالي':'hue-rotate(18deg) saturate(1.15)', 'ذهبي':'sepia(.7) saturate(1.3) brightness(1.05)'
 };
-const COLOR_TINT = {
-  'أحمر':'#fde8e4','وردي':'#fdeaf2','أزرق':'#e3ebfd','سماوي':'#e8f2fd','أخضر':'#e2f4e7',
-  'زيتي':'#eef0e2','موف':'#f0e7fa','بيج':'#f7ecdc','أبيض':'#f4f1ec','أسود':'#e9e4df',
-  'بني':'#f3e7da','رمادي':'#eceae8','كحلي':'#e2e7f2','أصفر':'#fdf3d7','برتقالي':'#fdeadd','ذهبي':'#faf0d8'
-};
 const HOLD_MS = 5000, FLIP_MS = 1150; /* عرض ~5 ثواني + تقليبة بالجنب */
 let stageGen = 0, stagePaused = false, stageHover = false, stageVisible = true;
 let stageAnims = [], stageObserver = null, stageProduct = null, stageIdx = 0;
@@ -1183,8 +1182,6 @@ function setStageColor(idx, syncSelection){
   const p = stageProduct; if (!p) return;
   stageIdx = ((idx % p.colors.length) + p.colors.length) % p.colors.length;
   const name = p.colors[stageIdx];
-  const stage = $('flipStage');
-  if (stage) stage.style.setProperty('--tint', COLOR_TINT[name] || '#fde8e4');
   const tag = $('stageColorTag');
   if (tag) tag.textContent = 'اللون: ' + name;
   if (syncSelection && selColor !== name){ selColor = name; drawOptions(); }
